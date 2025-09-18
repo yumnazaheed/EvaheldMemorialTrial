@@ -87,6 +87,7 @@ export interface Memorial {
   fullName: string;
   dob: string;
   dod: string;
+  quote: string;
   birthLocation: string;
   burialLocation: string;
   deathLocation: string;
