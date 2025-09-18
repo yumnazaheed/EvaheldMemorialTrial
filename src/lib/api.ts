@@ -155,7 +155,10 @@ Eulogy written and delivered by Jose’s daughter Michelle Costa.`,
   const memorial = memorials[slug as keyof typeof memorials];
 
   if (!memorial) {
-    throw new Response("Memorial not found", { status: 404 });
+    throw new Response("Memorial not found", {
+      status: 404,
+      statusText: "The memorial you're looking for doesn't exist.",
+    });
   }
 
   return memorial;

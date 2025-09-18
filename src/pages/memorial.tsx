@@ -22,7 +22,6 @@ const MemorialPage = () => {
         backgroundPhoto={memorial.backgroundPhoto}
         profilePhoto={memorial.profilePhoto}
       />
-
       <div className="max-w-md mx-auto md:max-w-2xl lg:max-w-4xl px-4 mt-12">
         <div className="text-center">
           <MemorialHeaderSection memorialHeader={memorial.memorialHeader} />
@@ -44,7 +43,6 @@ const MemorialPage = () => {
           colorTheme={memorial.colorTheme}
         />
       </div>
-      {/* Dynamic Sections */}
       {memorial.sections?.map((section: Section, index: number) => {
         if (section.type === "textSection") {
           const s = section as any;
@@ -63,7 +61,15 @@ const MemorialPage = () => {
       <FloatingActionButtons
         colorTheme={memorial.colorTheme}
         showCondolences={memorial.actionButtons.sendCondolences}
-        showShare={memorial.actionButtons.share}
+        showTribute={true}
+        onCondolencesClick={() => {
+          // Handle send condolences action
+          console.log("Send condolences clicked");
+        }}
+        onTributeClick={() => {
+          // Handle add tribute action
+          console.log("Add tribute clicked");
+        }}
       />
     </div>
   );
