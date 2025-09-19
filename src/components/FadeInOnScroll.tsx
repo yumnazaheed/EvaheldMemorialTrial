@@ -16,7 +16,7 @@ export const FadeInOnScroll = ({
     <motion.div
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.05, margin: "0px 0px -400px 0px" }} // Trigger earlier when approaching element
+      viewport={{ once: true, amount: 0.1 }} // Trigger when 10% of element is visible
       transition={{
         duration: 0.6, // Faster animation
         delay,
