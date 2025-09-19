@@ -135,10 +135,7 @@ const MemorialPage = () => {
         .map((section, index) => {
           const hasBackground = index % 2 === 0;
           return (
-            <FadeInOnScroll
-              key={`alternating-${index}`}
-              delay={0.8 + index * 0.2}
-            >
+            <FadeInOnScroll key={`alternating-${index}`} delay={0}>
               <AlternatingSection
                 colorTheme={memorial.colorTheme}
                 hasBackground={hasBackground}
