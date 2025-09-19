@@ -9,46 +9,33 @@ import { QuoteSection } from "../components/QuoteSection";
 import { LocationSection } from "@/components/LocationSection";
 import { FloatingActionButtons } from "../components/FloatingActionButton";
 import { TextSection } from "../components/TextSection";
-import type { Section } from "../lib/types";
+import { AlternatingSection } from "../components/AlternatingSection";
+import { FadeInOnScroll } from "../components/FadeInOnScroll";
+import type {
+  Section,
+  TextSection as TextSectionType,
+  AlbumSection as AlbumSectionType,
+  TimelineSection as TimelineSectionType,
+  FamilyTreeSection as FamilyTreeSectionType,
+} from "../lib/types";
+import { AlbumSection } from "../components/AlbumSection";
+import { TimelineSection } from "@/components/TimelineSection";
+import { FamilyTreeSection } from "../components/FamilyTreeSection";
 
 const MemorialPage = () => {
   const { memorial } = useLoaderData<typeof loadMemorial>() as {
     memorial: Memorial;
   };
 
-  return (
-    <div className="min-h-screen bg-gray-50">
-      <ProfileAndBackgroundSection
-        backgroundPhoto={memorial.backgroundPhoto}
-        profilePhoto={memorial.profilePhoto}
-      />
-      <div className="max-w-md mx-auto md:max-w-2xl lg:max-w-4xl px-4 mt-12">
-        <div className="text-center">
-          <MemorialHeaderSection memorialHeader={memorial.memorialHeader} />
-
-          <FullNameSection
-            fullName={memorial.fullName}
-            colorTheme={memorial.colorTheme}
-          />
-
-          <DatesSection dob={memorial.dob} dod={memorial.dod} />
-
-          <QuoteSection quote={memorial.quote} />
-        </div>
-
-        <LocationSection
-          birthLocation={memorial.birthLocation}
-          burialLocation={memorial.burialLocation}
-          deathLocation={memorial.deathLocation}
-          colorTheme={memorial.colorTheme}
-        />
-      </div>
-      {memorial.sections?.map((section: Section, index: number) => {
+  const allSections = [
+    ...(memorial.sections
+      ?.sort((a, b) => a.order - b.order)
+      .map((section: Section) => {
         if (section.type === "textSection") {
-          const s = section as any;
+          const s = section as TextSectionType;
           return (
             <TextSection
-              key={`text-${index}`}
+              key={`text-${section.order}`}
               title={s.title}
               subheading={s.subheading}
               bodyText={s.bodyText}
@@ -56,21 +43,137 @@ const MemorialPage = () => {
             />
           );
         }
+
+        if (section.type === "albumSection") {
+          const s = section as AlbumSectionType;
+          return (
+            <AlbumSection
+              key={`album-${section.order}`}
+              title={s.title}
+              subheading={s.subheading}
+              photos={s.photos}
+              colorTheme={memorial.colorTheme}
+            />
+          );
+        }
+
+        if (section.type === "timelineSection") {
+          const s = section as TimelineSectionType;
+          return (
+            <TimelineSection
+              key={`timeline-${section.order}`}
+              title={s.title}
+              subheading={s.subheading}
+              events={s.events}
+              colorTheme={memorial.colorTheme}
+            />
+          );
+        }
+
+        if (section.type === "familyTreeSection") {
+          const s = section as FamilyTreeSectionType;
+          return (
+            <FamilyTreeSection
+              key={`family-tree-${section.order}`}
+              title={s.title}
+              subheading={s.subheading}
+              members={s.members}
+              colorTheme={memorial.colorTheme}
+            />
+          );
+        }
         return null;
-      })}
+      }) || []),
+  ];
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <FadeInOnScroll>
+        <ProfileAndBackgroundSection
+          key="profile-background"
+          backgroundPhoto={memorial.backgroundPhoto}
+          profilePhoto={memorial.profilePhoto}
+          colorTheme={memorial.colorTheme}
+        />
+      </FadeInOnScroll>
+
+      <FadeInOnScroll delay={0.2}>
+        <div
+          key="header-section"
+          className="max-w-md mx-auto md:max-w-2xl lg:max-w-4xl px-4 mt-12"
+        >
+          <div className="text-center">
+            <FadeInOnScroll delay={0.3}>
+              <MemorialHeaderSection memorialHeader={memorial.memorialHeader} />
+            </FadeInOnScroll>
+            <FadeInOnScroll delay={0.4}>
+              <FullNameSection
+                fullName={memorial.fullName}
+                colorTheme={memorial.colorTheme}
+              />
+            </FadeInOnScroll>
+            <FadeInOnScroll delay={0.5}>
+              <DatesSection dob={memorial.dob} dod={memorial.dod} />
+            </FadeInOnScroll>
+            <FadeInOnScroll delay={0.6}>
+              <QuoteSection quote={memorial.quote} />
+            </FadeInOnScroll>
+          </div>
+          <FadeInOnScroll delay={0.7}>
+            <LocationSection
+              birthLocation={memorial.birthLocation}
+              burialLocation={memorial.burialLocation}
+              deathLocation={memorial.deathLocation}
+              colorTheme={memorial.colorTheme}
+            />
+          </FadeInOnScroll>
+        </div>
+      </FadeInOnScroll>
+
+      {allSections
+        .filter((section) => section !== null)
+        .map((section, index) => {
+          const hasBackground = index % 2 === 0;
+          return (
+            <FadeInOnScroll
+              key={`alternating-${index}`}
+              delay={0.8 + index * 0.2}
+            >
+              <AlternatingSection
+                colorTheme={memorial.colorTheme}
+                hasBackground={hasBackground}
+              >
+                {section}
+              </AlternatingSection>
+            </FadeInOnScroll>
+          );
+        })}
+
       <FloatingActionButtons
         colorTheme={memorial.colorTheme}
-        showCondolences={memorial.actionButtons.sendCondolences}
-        showTribute={true}
-        onCondolencesClick={() => {
-          // Handle send condolences action
-          console.log("Send condolences clicked");
-        }}
-        onTributeClick={() => {
-          // Handle add tribute action
-          console.log("Add tribute clicked");
-        }}
+        showCondolences={memorial.actionButtons?.sendCondolences}
+        showTribute={memorial.actionButtons?.addTribute}
       />
+
+      {/* Footer */}
+      <footer className=" py-8 ">
+        <div className="max-w-md mx-auto md:max-w-2xl lg:max-w-4xl px-4">
+          <div className="text-center text-gray-600 text-sm">
+            <p className="flex items-center justify-center gap-1">
+              © Evaheld Memorials, made with{" "}
+              <svg
+                className={`w-4 h-4`}
+                fill="currentColor"
+                viewBox="0 0 24 24"
+                style={{ color: memorial.colorTheme }}
+              >
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>{" "}
+              by Evaheld
+            </p>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 };

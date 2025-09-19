@@ -6,16 +6,13 @@ import { motion, AnimatePresence } from "framer-motion";
 
 interface FloatingActionButtonsProps {
   colorTheme?: string;
-  onCondolencesClick?: () => void;
-  onTributeClick?: () => void;
+
   showCondolences?: boolean;
   showTribute?: boolean;
 }
 
 export const FloatingActionButtons = ({
   colorTheme = "#6b7280",
-  onCondolencesClick,
-  onTributeClick,
   showCondolences = true,
   showTribute = true,
 }: FloatingActionButtonsProps) => {
@@ -62,7 +59,6 @@ export const FloatingActionButtons = ({
             </span>
             <motion.button
               onClick={() => {
-                onTributeClick?.();
                 setIsExpanded(false);
               }}
               style={{
@@ -103,7 +99,6 @@ export const FloatingActionButtons = ({
             </span>
             <motion.button
               onClick={() => {
-                onCondolencesClick?.();
                 setIsExpanded(false);
               }}
               style={{
