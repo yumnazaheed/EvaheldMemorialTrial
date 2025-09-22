@@ -1,12 +1,14 @@
 import { useEffect, useState, useRef } from "react";
 
 interface SeeMoreButtonProps {
-  expanded: boolean;
-  onToggle: () => void;
+  text?: string;
+  expanded?: boolean;
+  onToggle?: () => void;
   colorTheme: string;
 }
 
 export const SeeMoreButton = ({
+  text,
   expanded,
   onToggle,
   colorTheme,
@@ -29,7 +31,7 @@ export const SeeMoreButton = ({
     }
 
     // Call the parent's toggle function
-    onToggle();
+    onToggle?.();
   };
 
   // Handle scrolling after DOM updates
@@ -55,7 +57,7 @@ export const SeeMoreButton = ({
   return (
     <div ref={buttonRef} className="mt-5 flex justify-center">
       <button
-        className="inline-flex items-center gap-1 rounded-full px-4 py-2 text-xs md:text-sm font-semibold transition-colors"
+        className="inline-flex items-center gap-1 cursor-pointer rounded-full px-4 py-2 text-xs md:text-sm font-semibold transition-colors"
         style={{
           color: colorTheme,
           backgroundColor: `${colorTheme}20`,
@@ -65,7 +67,8 @@ export const SeeMoreButton = ({
         onClick={handleClick}
         type="button"
       >
-        {expanded ? "See less" : "See more"} {expanded ? "▴" : "▾"}
+        {text || (expanded ? "See less" : "See more")}{" "}
+        {!text && (expanded ? "▴" : "▾")}
       </button>
     </div>
   );

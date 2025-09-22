@@ -1,5 +1,7 @@
 import { useNavigate, useParams } from "react-router";
 import { timeAgo, getInitials } from "../utils/timeAgo";
+import { FaPlus } from "react-icons/fa";
+import { SeeMoreButton } from "./SeeMoreButton";
 
 interface Tributes {
   date?: string;
@@ -52,12 +54,23 @@ export const TributesSection = ({
             </h2>
           )}
           {subheading && (
-            <p className="text-xs md:text-sm text-gray-600 mb-2">
+            <p className="text-xs md:text-sm text-gray-600 mb-4">
               {subheading}
             </p>
           )}
         </div>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 mt-8">
+        <div className="w-full flex justify-center">
+          <button
+            className="inline-flex w-full cursor-pointer justify-center max-w-md  items-center gap-2 mb-4 rounded-md px-4 py-2 text-sm font-semibold transition-colors hover:opacity-90"
+            style={{
+              backgroundColor: colorTheme,
+              color: "white",
+            }}
+          >
+            <FaPlus /> Add Your Tribute
+          </button>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {previewTributes.map((tribute, index) => (
             <div
               key={index}
@@ -111,30 +124,20 @@ export const TributesSection = ({
             </div>
           ))}
         </div>
-
         {tributes.length > previewTributes.length && (
-          <div className="mt-5 flex justify-center">
-            <button
-              onClick={() => {
-                navigate(`/memorial/${slug}/tributes`, {
-                  state: {
-                    memorial,
-                    tributes,
-                    title,
-                  },
-                });
-              }}
-              className="inline-flex items-center gap-1 rounded-full px-4 py-2 text-xs md:text-sm font-semibold transition-colors"
-              style={{
-                color: colorTheme,
-                backgroundColor: `${colorTheme}20`,
-                borderColor: `${colorTheme}40`,
-                borderWidth: 1,
-              }}
-            >
-              See more ▾
-            </button>
-          </div>
+          <SeeMoreButton
+            text="View All"
+            onToggle={() => {
+              navigate(`/memorial/${slug}/tributes`, {
+                state: {
+                  memorial,
+                  tributes,
+                  title,
+                },
+              });
+            }}
+            colorTheme={colorTheme}
+          />
         )}
       </div>
     </>
