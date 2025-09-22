@@ -5,13 +5,20 @@ interface FadeInOnScrollProps {
   children: ReactNode;
   delay?: number;
   className?: string;
+  skipAnimation?: boolean;
 }
 
 export const FadeInOnScroll = ({
   children,
   delay = 0,
   className = "",
+  skipAnimation = false,
 }: FadeInOnScrollProps) => {
+  // If animations should be skipped, just return children in a div
+  if (skipAnimation) {
+    return <div className={className}>{children}</div>;
+  }
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}

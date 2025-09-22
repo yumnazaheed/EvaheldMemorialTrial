@@ -4,6 +4,40 @@ import { ArrowLeft, Filter } from "lucide-react";
 import { timeAgo, getInitials } from "../utils/timeAgo";
 import type { Memorial } from "../lib/types";
 
+// Component for expandable text with see more/less functionality
+const ExpandableText = ({
+  text,
+  maxLength = 200,
+  colorTheme,
+}: {
+  text: string;
+  maxLength?: number;
+  colorTheme: string;
+}) => {
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  if (text.length <= maxLength) {
+    return <p className="text-gray-700 text-sm leading-relaxed">{text}</p>;
+  }
+
+  const truncatedText = text.slice(0, maxLength).trim() + "...";
+
+  return (
+    <div>
+      <p className="text-gray-700 text-sm leading-relaxed">
+        {isExpanded ? text : truncatedText}
+      </p>
+      <button
+        onClick={() => setIsExpanded(!isExpanded)}
+        className="text-xs font-medium mt-1 hover:underline transition-colors"
+        style={{ color: colorTheme }}
+      >
+        {isExpanded ? "See less" : "See more"}
+      </button>
+    </div>
+  );
+};
+
 interface Tributes {
   date?: string;
   name?: string;
@@ -87,20 +121,16 @@ const TributesPage = () => {
             <h1 className="text-2xl font-bold" style={{ color: colorTheme }}>
               {title || "Tributes"}
             </h1>
-            <p className="text-gray-600 text-sm mt-1">
-              {filteredTributes.length} tribute
-              {filteredTributes.length !== 1 ? "s" : ""}
-            </p>
           </div>
 
           {/* Category Filter Row */}
           {categories.length > 0 && (
             <div className="flex items-center gap-3">
-              <Filter className="w-4 h-4 text-gray-500" />
+              <Filter className="w-5 h-5 text-gray-500" />
               <select
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-opacity-50 bg-white"
+                className="px-3 py-2 border w-full md:w-48 border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-opacity-50 bg-white"
               >
                 <option value="all">All Categories</option>
                 {categories.map((category) => (
@@ -123,66 +153,77 @@ const TributesPage = () => {
             </p>
           </div>
         ) : (
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {filteredTributes.map((tribute, index) => (
-              <div
-                key={index}
-                className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 relative hover:shadow-md transition-shadow"
-              >
-                {/* Time ago in top right */}
-                {tribute.date && (
-                  <div className="absolute top-3 right-3 text-xs text-gray-500">
-                    {timeAgo(tribute.date)}
-                  </div>
-                )}
-
-                {/* Header with photo and name */}
-                <div className="flex items-center gap-3 mb-3">
-                  {tribute.photo ? (
-                    <img
-                      src={tribute.photo}
-                      alt={tribute.name || "Tribute author"}
-                      className="w-12 h-12 rounded-full object-cover flex-shrink-0"
-                    />
-                  ) : (
-                    <div
-                      className="w-12 h-12 rounded-full flex items-center justify-center text-white text-sm font-semibold flex-shrink-0"
-                      style={{ backgroundColor: colorTheme }}
-                    >
-                      {getInitials(tribute.name)}
+          <div>
+            <p className="text-gray-600 text-sm mb-4">
+              {filteredTributes.length} Tribute
+              {filteredTributes.length !== 1 ? "s" : ""}
+            </p>
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {filteredTributes.map((tribute, index) => (
+                <div
+                  key={index}
+                  className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 relative hover:shadow-md transition-shadow"
+                >
+                  {/* Time ago in top right */}
+                  {tribute.date && (
+                    <div className="absolute top-3 right-3 text-xs text-gray-500">
+                      {timeAgo(tribute.date)}
                     </div>
                   )}
-                  <div className="flex-1 min-w-0">
-                    {tribute.name && (
-                      <h3 className="font-semibold text-gray-900 text-base truncate">
-                        {tribute.name}
-                      </h3>
+
+                  {/* Header with photo and name */}
+                  <div className="flex items-center gap-3 mb-3">
+                    {tribute.photo ? (
+                      <img
+                        src={tribute.photo}
+                        alt={tribute.name || "Tribute author"}
+                        className="w-12 h-12 rounded-full object-cover flex-shrink-0"
+                      />
+                    ) : (
+                      <div
+                        className="w-12 h-12 rounded-full flex items-center justify-center text-white text-sm font-semibold flex-shrink-0"
+                        style={{ backgroundColor: colorTheme }}
+                      >
+                        {getInitials(tribute.name)}
+                      </div>
                     )}
-                    <div className="flex gap-2 text-sm text-gray-600">
-                      {tribute.relationship && (
-                        <span className="truncate">{tribute.relationship}</span>
+                    <div className="flex-1 min-w-0">
+                      {tribute.name && (
+                        <h3 className="font-semibold text-gray-900 text-base truncate">
+                          {tribute.name}
+                        </h3>
                       )}
-                      {tribute.category &&
-                        tribute.category !== tribute.relationship && (
-                          <>
-                            {tribute.relationship && <span>•</span>}
-                            <span className="truncate">{tribute.category}</span>
-                          </>
+                      <div className="flex gap-2 text-sm text-gray-600">
+                        {tribute.relationship && (
+                          <span className="truncate">
+                            {tribute.relationship}
+                          </span>
                         )}
+                        {tribute.category &&
+                          tribute.category !== tribute.relationship && (
+                            <>
+                              {tribute.relationship && <span>•</span>}
+                              <span className="truncate">
+                                {tribute.category}
+                              </span>
+                            </>
+                          )}
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                {/* Text body under the photo */}
-                {tribute.text && (
-                  <div className="ml-0">
-                    <p className="text-gray-700 text-sm leading-relaxed">
-                      {tribute.text}
-                    </p>
-                  </div>
-                )}
-              </div>
-            ))}
+                  {/* Text body under the photo */}
+                  {tribute.text && (
+                    <div className="ml-0">
+                      <ExpandableText
+                        text={tribute.text}
+                        colorTheme={colorTheme}
+                      />
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
         )}
       </div>

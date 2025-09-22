@@ -1,4 +1,5 @@
-import { useLoaderData } from "react-router";
+import { useLoaderData, useParams } from "react-router";
+import { useEffect, useState } from "react";
 import { loadMemorial } from "../lib/loader";
 import type { Memorial } from "../lib/types";
 import { ProfileAndBackgroundSection } from "../components/ProfileAndBackgroundSection";
@@ -30,6 +31,21 @@ const MemorialPage = () => {
   const { memorial } = useLoaderData<typeof loadMemorial>() as {
     memorial: Memorial;
   };
+  const { slug } = useParams();
+
+  // Track if this memorial has been visited before to prevent animation replay
+  const [hasBeenVisited, setHasBeenVisited] = useState(false);
+
+  useEffect(() => {
+    const visitKey = `memorial-visited-${slug}`;
+    const visited = sessionStorage.getItem(visitKey);
+
+    if (visited) {
+      setHasBeenVisited(true);
+    } else {
+      sessionStorage.setItem(visitKey, "true");
+    }
+  }, [slug]);
 
   const allSections = [
     ...(memorial.sections
@@ -121,7 +137,7 @@ const MemorialPage = () => {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <FadeInOnScroll>
+      <FadeInOnScroll skipAnimation={hasBeenVisited}>
         <ProfileAndBackgroundSection
           key="profile-background"
           backgroundPhoto={memorial.backgroundPhoto}
@@ -130,29 +146,29 @@ const MemorialPage = () => {
         />
       </FadeInOnScroll>
 
-      <FadeInOnScroll delay={0.2}>
+      <FadeInOnScroll delay={0.2} skipAnimation={hasBeenVisited}>
         <div
           key="header-section"
           className="max-w-md mx-auto md:max-w-2xl lg:max-w-4xl px-4 mt-12"
         >
           <div className="text-center">
-            <FadeInOnScroll delay={0.3}>
+            <FadeInOnScroll delay={0.3} skipAnimation={hasBeenVisited}>
               <MemorialHeaderSection memorialHeader={memorial.memorialHeader} />
             </FadeInOnScroll>
-            <FadeInOnScroll delay={0.4}>
+            <FadeInOnScroll delay={0.4} skipAnimation={hasBeenVisited}>
               <FullNameSection
                 fullName={memorial.fullName}
                 colorTheme={memorial.colorTheme}
               />
             </FadeInOnScroll>
-            <FadeInOnScroll delay={0.5}>
+            <FadeInOnScroll delay={0.5} skipAnimation={hasBeenVisited}>
               <DatesSection dob={memorial.dob} dod={memorial.dod} />
             </FadeInOnScroll>
-            <FadeInOnScroll delay={0.6}>
+            <FadeInOnScroll delay={0.6} skipAnimation={hasBeenVisited}>
               <QuoteSection quote={memorial.quote} />
             </FadeInOnScroll>
           </div>
-          <FadeInOnScroll delay={0.7}>
+          <FadeInOnScroll delay={0.7} skipAnimation={hasBeenVisited}>
             <LocationSection
               birthLocation={memorial.birthLocation}
               burialLocation={memorial.burialLocation}
@@ -168,7 +184,11 @@ const MemorialPage = () => {
         .map((section, index) => {
           const hasBackground = index % 2 === 0;
           return (
-            <FadeInOnScroll key={`alternating-${index}`} delay={0}>
+            <FadeInOnScroll
+              key={`alternating-${index}`}
+              delay={0}
+              skipAnimation={hasBeenVisited}
+            >
               <AlternatingSection
                 colorTheme={memorial.colorTheme}
                 hasBackground={hasBackground}

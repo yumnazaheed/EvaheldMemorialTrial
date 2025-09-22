@@ -42,19 +42,22 @@ export const TributesSection = ({
   return (
     <>
       <div className="max-w-md mx-auto md:max-w-2xl lg:max-w-4xl px-4 py-12">
-        <div className="text-center mb-8">
+        <div className="text-center">
           {title && (
             <h2
-              className="text-2xl md:text-3xl font-bold mb-2"
+              className="text-2xl md:text-3xl mb-2"
               style={{ color: colorTheme }}
             >
               {title}
             </h2>
           )}
-          {subheading && <p className="text-gray-600 text-lg">{subheading}</p>}
+          {subheading && (
+            <p className="text-xs md:text-sm text-gray-600 mb-2">
+              {subheading}
+            </p>
+          )}
         </div>
-
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 mt-8">
           {previewTributes.map((tribute, index) => (
             <div
               key={index}

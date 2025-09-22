@@ -68,7 +68,7 @@ export const fetchMemorialBySlug = async (slug: string): Promise<Memorial> => {
               relationship: "Friend",
               category: "High School Friends",
               preview: false,
-              text: "John's energy and positivity will always stay with me.",
+              text: "John's energy and positivity will always stay with me. John's energy and positivity will always stay with me. John's energy and positivity will always stay with me. John's energy and positivity will always stay with me. John's energy and positivity will always stay with me. John's energy and positivity will always stay with me. John's energy and positivity will always stay with me. John's energy and positivity will always stay with me. John's energy and positivity will always stay with me. John's energy and positivity will always stay with me. John's energy and positivity will always stay with me. John's energy and positivity will always stay with me. ",
               photo: "https://i.pravatar.cc/200?img=15",
             },
             {
