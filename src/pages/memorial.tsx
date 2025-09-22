@@ -17,10 +17,14 @@ import type {
   AlbumSection as AlbumSectionType,
   TimelineSection as TimelineSectionType,
   FamilyTreeSection as FamilyTreeSectionType,
+  ContentSliderSection as ContentSliderSectionType,
+  TributesSection as TributesSectionType,
 } from "../lib/types";
 import { AlbumSection } from "../components/AlbumSection";
 import { TimelineSection } from "@/components/TimelineSection";
 import { FamilyTreeSection } from "../components/FamilyTreeSection";
+import { ContentSliderSection } from "@/components/ContentSliderSection";
+import { TributesSection } from "@/components/TributesSection";
 
 const MemorialPage = () => {
   const { memorial } = useLoaderData<typeof loadMemorial>() as {
@@ -82,6 +86,35 @@ const MemorialPage = () => {
             />
           );
         }
+
+        if (section.type === "contentSliderSection") {
+          const s = section as ContentSliderSectionType;
+          return (
+            <ContentSliderSection
+              key={`content-slider-${section.order}`}
+              title={s.title}
+              subheading={s.subheading}
+              content={s.content}
+              colorTheme={memorial.colorTheme}
+            />
+          );
+        }
+
+        if (section.type === "tributesSection") {
+          const s = section as TributesSectionType;
+          return (
+            <TributesSection
+              key={`tributes-preview-${section.order}`}
+              title={s.title}
+              subheading={s.subheading}
+              category={s.category}
+              tributes={s.tributes}
+              colorTheme={memorial.colorTheme}
+              memorial={memorial}
+            />
+          );
+        }
+
         return null;
       }) || []),
   ];

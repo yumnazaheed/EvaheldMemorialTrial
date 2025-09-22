@@ -26,37 +26,104 @@ export const fetchMemorialBySlug = async (slug: string): Promise<Memorial> => {
         {
           type: "contentSliderSection",
           order: 1,
+          title: "Glimpses of Jose",
+          subheading: "A collection of glimpses of Jose",
           content: [
-            {
-              type: "photo",
-              url: "https://images.unsplash.com/photo-1465101162946-4377e57745c3?auto=format&fit=crop&w=1400&q=60",
-            },
             {
               type: "video",
               url: "https://www.w3schools.com/html/mov_bbb.mp4",
+              caption: "Jose Costa",
             },
             {
               type: "photo",
+              url: "https://images.unsplash.com/photo-1465101162946-4377e57745c3?auto=format&fit=crop&w=1400&q=60",
+              caption: "Jose Costa",
+            },
+
+            {
+              type: "photo",
               url: "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1400&q=60",
+              caption: "Jose Costa",
             },
           ],
         },
         {
-          type: "tributesPreviewSection",
+          type: "tributesSection",
           order: 2,
-          category: "Family & Friends",
+          title: "A Life Remembered",
+          subheading: "Stories Shared by Those Who Knew Him",
           tributes: [
             {
+              date: "1990-01-01T00:00:00Z",
               name: "Jane Doe",
-              relationship: "Sister",
+              relationship: "Best Friend",
+              category: "College Friends",
+              preview: true,
               text: "John was an amazing brother. He will be missed forever.",
               photo: "https://i.pravatar.cc/200?img=32",
             },
             {
+              date: "1990-01-01T00:00:00Z",
               name: "Mark Smith",
               relationship: "Friend",
+              category: "High School Friends",
+              preview: false,
               text: "John's energy and positivity will always stay with me.",
               photo: "https://i.pravatar.cc/200?img=15",
+            },
+            {
+              date: "1990-01-01T00:00:00Z",
+              name: "Emily Johnson",
+              relationship: "Sister",
+              category: "Family",
+              preview: true,
+              text: "Growing up with John was full of laughter and love. He was my role model.",
+              photo: "https://i.pravatar.cc/200?img=47",
+            },
+            {
+              date: "1990-01-01T00:00:00Z",
+              name: "Michael Lee",
+              relationship: "Colleague",
+              category: "Work",
+              preview: false,
+              text: "John’s dedication inspired everyone in the office. He taught me patience and kindness.",
+              photo: "https://i.pravatar.cc/200?img=12",
+            },
+            {
+              date: "1990-01-01T00:00:00Z",
+              name: "Sophia Martinez",
+              relationship: "Neighbor",
+              category: "Community",
+              preview: false,
+              text: "I’ll always remember our evening chats by the garden fence. John made everyone feel welcome.",
+              photo: "https://i.pravatar.cc/200?img=56",
+            },
+            {
+              date: "1990-01-01T00:00:00Z",
+              name: "David Kim",
+              relationship: "Teammate",
+              category: "Sports Club",
+              preview: true,
+              text: "He was not just a teammate but a motivator who pushed us to believe in ourselves.",
+              photo: "https://i.pravatar.cc/200?img=23",
+            },
+            {
+              date: "1990-01-01T00:00:00Z",
+              name: "Aunt Linda",
+              relationship: "Aunt",
+              category: "Family",
+              preview: false,
+              text: "To me, John was like a son. His warmth will live on in our family’s memories.",
+              photo: "https://i.pravatar.cc/200?img=39",
+            },
+            {
+              date: "1990-01-01T00:00:00Z",
+              name: "Carlos Rivera",
+              relationship: "Travel Buddy",
+              category: "Adventures",
+              preview: true,
+              text: "From road trips to late-night talks, John turned every journey into a story worth remembering.",
+              photo: "https://i.pravatar.cc/200?img=21",
             },
           ],
         },
@@ -68,8 +135,7 @@ export const fetchMemorialBySlug = async (slug: string): Promise<Memorial> => {
           bodyText: `**Dear loved ones,**
 
 On behalf of my mother, Jackson, Charli and I, I’d like to say thank you to all of our family and friends for their overwhelming show of love and support during this difficult time, and to the doctors and nurses at Royal Prince Alfred Hospital and the staff at the Maronite Sisters Nursing Home for their ongoing care and compassion.
-
-[...shortened for brevity in this snippet — keep your full text here...]`,
+`,
         },
         {
           type: "albumSection",

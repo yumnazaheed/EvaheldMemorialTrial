@@ -8,26 +8,43 @@ export interface ActionButtons {
 export interface ContentItem {
   type: "photo" | "video";
   url?: string;
+  caption?: string;
 }
 
 export interface ContentSliderSection {
   type: "contentSliderSection";
   order: number;
+  title?: string;
+  subheading?: string;
   content?: ContentItem[];
 }
 
-export interface Tribute {
+export interface Tributes {
+  date?: string;
   name?: string;
   relationship?: string;
+  category?: string;
+  preview?: boolean;
   text?: string;
   photo?: string;
+}
+
+export interface TributesSection {
+  type: "tributesSection";
+  order: number;
+  title?: string;
+  subheading?: string;
+  category?: string;
+  tributes?: Tributes[];
 }
 
 export interface TributesPreviewSection {
   type: "tributesPreviewSection";
   order: number;
+  title?: string;
+  subheading?: string;
   category?: string;
-  tributes?: Tribute[];
+  tributes?: Tributes[];
 }
 
 export interface TextSection {
@@ -82,6 +99,7 @@ export interface FamilyTreeSection {
 
 export type Section =
   | ContentSliderSection
+  | TributesSection
   | TributesPreviewSection
   | TextSection
   | TimelineSection

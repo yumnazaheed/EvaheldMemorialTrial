@@ -1,0 +1,47 @@
+{
+  "tributes": [
+    {
+      "name": "Jane Doe",
+      "relationship": "Sister",
+      "text": "John was an amazing brother. He will be missed forever. His kindness and warmth touched everyone around him.",
+      "photo": "https://i.pravatar.cc/200?img=32",
+      "date": "2024-01-15T10:30:00Z",
+      "preview": true
+    },
+    {
+      "name": "Mark Smith",
+      "relationship": "Friend",
+      "text": "John's energy and positivity will always stay with me. He had this incredible ability to make everyone feel welcome.",
+      "photo": "https://i.pravatar.cc/200?img=15",
+      "date": "2024-01-12T14:20:00Z",
+      "preview": true
+    },
+    {
+      "name": "Sarah Johnson",
+      "relationship": "Colleague",
+      "text": "Working with John was always a pleasure. He brought such dedication and humor to everything he did.",
+      "date": "2024-01-10T09:15:00Z",
+      "preview": true
+    },
+    {
+      "name": "Michael Brown",
+      "relationship": "Neighbor",
+      "text": "John was the best neighbor anyone could ask for. Always willing to lend a hand and share a smile.",
+      "photo": "https://i.pravatar.cc/200?img=25",
+      "date": "2024-01-08T16:45:00Z"
+    },
+    {
+      "name": "Lisa Davis",
+      "relationship": "Cousin",
+      "text": "Family gatherings won't be the same without John's laughter and stories. He had such a gift for bringing people together.",
+      "date": "2024-01-05T11:30:00Z"
+    },
+    {
+      "name": "Robert Wilson",
+      "relationship": "Friend",
+      "text": "John and I shared so many adventures over the years. He was truly one of a kind - generous, funny, and incredibly loyal.",
+      "photo": "https://i.pravatar.cc/200?img=18",
+      "date": "2024-01-03T13:20:00Z"
+    }
+  ]
+}

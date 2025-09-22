@@ -1,0 +1,193 @@
+import { useState, useMemo, useEffect } from "react";
+import { useNavigate, useLocation } from "react-router";
+import { ArrowLeft, Filter } from "lucide-react";
+import { timeAgo, getInitials } from "../utils/timeAgo";
+import type { Memorial } from "../lib/types";
+
+interface Tributes {
+  date?: string;
+  name?: string;
+  relationship?: string;
+  category?: string;
+  preview?: boolean;
+  text?: string;
+  photo?: string;
+}
+
+const TributesPage = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
+
+  // Get memorial data and tributes from location state or load from API
+  const memorial = location.state?.memorial as Memorial;
+  const tributes = (location.state?.tributes as Tributes[]) || [];
+  const title = location.state?.title as string;
+  const colorTheme = memorial?.colorTheme || "#662D91";
+
+  // Get unique categories from tributes
+  const categories = useMemo(() => {
+    const cats = new Set<string>();
+    tributes.forEach((tribute) => {
+      if (tribute.category) {
+        cats.add(tribute.category);
+      } else if (tribute.relationship) {
+        // Use relationship as category if no explicit category
+        cats.add(tribute.relationship);
+      }
+    });
+    return Array.from(cats).sort();
+  }, [tributes]);
+
+  // Filter tributes based on selected category
+  const filteredTributes = useMemo(() => {
+    if (selectedCategory === "all") {
+      return tributes;
+    }
+    return tributes.filter(
+      (tribute) =>
+        tribute.category === selectedCategory ||
+        tribute.relationship === selectedCategory
+    );
+  }, [tributes, selectedCategory]);
+
+  const handleBack = () => {
+    navigate(-1);
+  };
+
+  // Scroll to top when component mounts
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Navigation Header */}
+      <div className="bg-white border-b border-gray-200">
+        <div className="max-w-6xl mx-auto px-4 py-4">
+          {/* Back Button Row */}
+          <div className="flex items-center mb-4">
+            <button
+              onClick={handleBack}
+              className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors"
+              style={{
+                color: colorTheme,
+                backgroundColor: `${colorTheme}20`,
+                borderColor: `${colorTheme}40`,
+                borderWidth: 1,
+              }}
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Back
+            </button>
+          </div>
+
+          {/* Title Row */}
+          <div className="mb-3">
+            <h1 className="text-2xl font-bold" style={{ color: colorTheme }}>
+              {title || "Tributes"}
+            </h1>
+            <p className="text-gray-600 text-sm mt-1">
+              {filteredTributes.length} tribute
+              {filteredTributes.length !== 1 ? "s" : ""}
+            </p>
+          </div>
+
+          {/* Category Filter Row */}
+          {categories.length > 0 && (
+            <div className="flex items-center gap-3">
+              <Filter className="w-4 h-4 text-gray-500" />
+              <select
+                value={selectedCategory}
+                onChange={(e) => setSelectedCategory(e.target.value)}
+                className="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-opacity-50 bg-white"
+              >
+                <option value="all">All Categories</option>
+                {categories.map((category) => (
+                  <option key={category} value={category}>
+                    {category}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Content */}
+      <div className="max-w-6xl mx-auto px-4 py-6">
+        {filteredTributes.length === 0 ? (
+          <div className="text-center py-12">
+            <p className="text-gray-500">
+              No tributes found for this category.
+            </p>
+          </div>
+        ) : (
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {filteredTributes.map((tribute, index) => (
+              <div
+                key={index}
+                className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 relative hover:shadow-md transition-shadow"
+              >
+                {/* Time ago in top right */}
+                {tribute.date && (
+                  <div className="absolute top-3 right-3 text-xs text-gray-500">
+                    {timeAgo(tribute.date)}
+                  </div>
+                )}
+
+                {/* Header with photo and name */}
+                <div className="flex items-center gap-3 mb-3">
+                  {tribute.photo ? (
+                    <img
+                      src={tribute.photo}
+                      alt={tribute.name || "Tribute author"}
+                      className="w-12 h-12 rounded-full object-cover flex-shrink-0"
+                    />
+                  ) : (
+                    <div
+                      className="w-12 h-12 rounded-full flex items-center justify-center text-white text-sm font-semibold flex-shrink-0"
+                      style={{ backgroundColor: colorTheme }}
+                    >
+                      {getInitials(tribute.name)}
+                    </div>
+                  )}
+                  <div className="flex-1 min-w-0">
+                    {tribute.name && (
+                      <h3 className="font-semibold text-gray-900 text-base truncate">
+                        {tribute.name}
+                      </h3>
+                    )}
+                    <div className="flex gap-2 text-sm text-gray-600">
+                      {tribute.relationship && (
+                        <span className="truncate">{tribute.relationship}</span>
+                      )}
+                      {tribute.category &&
+                        tribute.category !== tribute.relationship && (
+                          <>
+                            {tribute.relationship && <span>•</span>}
+                            <span className="truncate">{tribute.category}</span>
+                          </>
+                        )}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Text body under the photo */}
+                {tribute.text && (
+                  <div className="ml-0">
+                    <p className="text-gray-700 text-sm leading-relaxed">
+                      {tribute.text}
+                    </p>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default TributesPage;

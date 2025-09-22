@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
 import MemorialPage from "./pages/memorial.tsx";
+import TributesPage from "./pages/tributes.tsx";
 import ErrorBoundary from "./components/ErrorBoundary.tsx";
 import { createBrowserRouter, RouterProvider } from "react-router";
 import { loadMemorial } from "./lib/loader.ts";
@@ -17,6 +18,11 @@ const router = createBrowserRouter([
     errorElement: <ErrorBoundary />,
     hydrateFallbackElement: <div>Loading...</div>,
     element: <MemorialPage />,
+  },
+  {
+    path: "/memorial/:slug/tributes",
+    element: <TributesPage />,
+    errorElement: <ErrorBoundary />,
   },
   {
     path: "*",
