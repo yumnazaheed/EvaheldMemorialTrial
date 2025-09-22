@@ -113,12 +113,18 @@ export interface Memorial {
   profilePhoto?: string;
   memorialHeader?: string;
   fullName?: string;
+  fullName2?: string;
   dob?: string;
+  dob2?: string;
   dod?: string;
+  dod2?: string;
   quote?: string;
   birthLocation?: string;
-  burialLocation?: string;
   deathLocation?: string;
+  burialLocation?: string;
+  birthLocation2?: string;
+  burialLocation2?: string;
+  deathLocation2?: string;
   sections?: Section[];
 }
 

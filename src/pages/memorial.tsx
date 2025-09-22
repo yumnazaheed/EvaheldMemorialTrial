@@ -158,11 +158,17 @@ const MemorialPage = () => {
             <FadeInOnScroll delay={0.4} skipAnimation={hasBeenVisited}>
               <FullNameSection
                 fullName={memorial.fullName}
+                fullName2={memorial.fullName2}
                 colorTheme={memorial.colorTheme}
               />
             </FadeInOnScroll>
             <FadeInOnScroll delay={0.5} skipAnimation={hasBeenVisited}>
-              <DatesSection dob={memorial.dob} dod={memorial.dod} />
+              <DatesSection
+                dob={memorial.dob}
+                dod={memorial.dod}
+                dob2={memorial.dob2}
+                dod2={memorial.dod2}
+              />
             </FadeInOnScroll>
             <FadeInOnScroll delay={0.6} skipAnimation={hasBeenVisited}>
               <QuoteSection quote={memorial.quote} />
@@ -173,6 +179,9 @@ const MemorialPage = () => {
               birthLocation={memorial.birthLocation}
               burialLocation={memorial.burialLocation}
               deathLocation={memorial.deathLocation}
+              birthLocation2={memorial.birthLocation2}
+              burialLocation2={memorial.burialLocation2}
+              deathLocation2={memorial.deathLocation2}
               colorTheme={memorial.colorTheme}
             />
           </FadeInOnScroll>
