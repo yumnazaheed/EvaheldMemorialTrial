@@ -1,5 +1,5 @@
 import { ShareButton } from "./ShareButton";
-import { useTheme } from "../contexts/ThemeContext";
+import { useTheme } from "../../../contexts/ThemeContext";
 
 interface ProfileAndBackgroundSectionProps {
   backgroundPhoto?: string;

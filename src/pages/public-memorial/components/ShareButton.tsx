@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Share2, Copy, Check } from "lucide-react";
-import { useTheme } from "../contexts/ThemeContext";
+import { useTheme } from "../../../contexts/ThemeContext";
 
 export const ShareButton = () => {
   const { theme } = useTheme();

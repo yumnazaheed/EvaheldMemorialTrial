@@ -1,9 +1,5 @@
 import React from "react";
-import {
-  getAllThemes,
-  getThemesByCategory,
-  type MemorialTheme,
-} from "../lib/themes";
+import { getThemesByCategory, type MemorialTheme } from "../../../lib/themes";
 
 interface ThemeSelectorProps {
   currentThemeId?: string;
@@ -98,21 +94,10 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
   onThemeChange,
   className = "",
 }) => {
-  const themes = getAllThemes();
   const categories = ["classic", "modern", "nature", "artistic"] as const;
 
   return (
     <div className={`theme-selector ${className}`}>
-      <div className="mb-6">
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">
-          Choose a Memorial Theme
-        </h2>
-        <p className="text-gray-600">
-          Select from {themes.length} beautifully crafted themes to honor your
-          loved one's memory.
-        </p>
-      </div>
-
       {categories.map((category) => {
         const categoryThemes = getThemesByCategory(category);
         return (
@@ -120,7 +105,7 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
             <h3 className="text-lg font-semibold text-gray-800 mb-4 capitalize">
               {category} Themes ({categoryThemes.length})
             </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            <div className="space-y-3">
               {categoryThemes.map((theme) => (
                 <ThemePreviewCard
                   key={theme.id}

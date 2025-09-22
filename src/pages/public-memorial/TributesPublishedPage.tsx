@@ -1,10 +1,10 @@
 import { useState, useMemo, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router";
 import { ArrowLeft, Filter } from "lucide-react";
-import { timeAgo, getInitials } from "../utils/timeAgo";
-import type { Memorial } from "../lib/types";
+import { timeAgo, getInitials } from "../../utils/timeAgo";
+import type { Memorial } from "../../lib/types";
 import { FaPlus } from "react-icons/fa";
-import { ThemeProvider, useTheme } from "../contexts/ThemeContext";
+import { ThemeProvider, useTheme } from "../../contexts/ThemeContext";
 
 // Component for expandable text with see more/less functionality
 const ExpandableText = ({
@@ -49,7 +49,7 @@ interface Tributes {
   photo?: string;
 }
 
-const TributesPageContent = () => {
+const TributesPublishedPageContent = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
@@ -272,16 +272,16 @@ const TributesPageContent = () => {
   );
 };
 
-const TributesPage = () => {
+const TributesPublishedPage = () => {
   const location = useLocation();
   const memorial = location.state?.memorial as Memorial;
   const themeId = memorial?.themeId || "traditional-elegance";
 
   return (
     <ThemeProvider themeId={themeId}>
-      <TributesPageContent />
+      <TributesPublishedPageContent />
     </ThemeProvider>
   );
 };
 
-export default TributesPage;
+export default TributesPublishedPage;

@@ -1,6 +1,6 @@
 import Markdown from "react-markdown";
 import { SeeMoreButton } from "./SeeMoreButton";
-import { useTheme } from "../contexts/ThemeContext";
+import { useTheme } from "../../../contexts/ThemeContext";
 
 interface TextSectionProps {
   title?: string;

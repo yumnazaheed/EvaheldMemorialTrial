@@ -1,17 +1,17 @@
 import { useLoaderData, useParams } from "react-router";
 import { useEffect, useState } from "react";
-import { loadMemorial } from "../lib/loader";
-import type { Memorial } from "../lib/types";
-import { ProfileAndBackgroundSection } from "../components/ProfileAndBackgroundSection";
-import { MemorialHeaderSection } from "../components/MemorialHeaderSection";
-import { FullNameSection } from "../components/FullNameSection";
-import { DatesSection } from "../components/DatesSection";
-import { QuoteSection } from "../components/QuoteSection";
-import { LocationSection } from "@/components/LocationSection";
-import { FloatingActionButtons } from "../components/FloatingActionButton";
-import { TextSection } from "../components/TextSection";
-import { AlternatingSection } from "../components/AlternatingSection";
-import { FadeInOnScroll } from "../components/FadeInOnScroll";
+import { loadMemorial } from "../../lib/loader";
+import type { Memorial } from "../../lib/types";
+import { ProfileAndBackgroundSection } from "./components/ProfileAndBackgroundSection";
+import { MemorialHeaderSection } from "./components/MemorialHeaderSection";
+import { FullNameSection } from "./components/FullNameSection";
+import { DatesSection } from "./components/DatesSection";
+import { QuoteSection } from "./components/QuoteSection";
+import { LocationSection } from "./components/LocationSection";
+import { FloatingActionButtons } from "./components/FloatingActionButton";
+import { TextSection } from "./components/TextSection";
+import { AlternatingSection } from "./components/AlternatingSection";
+import { FadeInOnScroll } from "./components/FadeInOnScroll";
 import type {
   Section,
   TextSection as TextSectionType,
@@ -20,31 +20,35 @@ import type {
   FamilyTreeSection as FamilyTreeSectionType,
   ContentSliderSection as ContentSliderSectionType,
   TributesSection as TributesSectionType,
-} from "../lib/types";
-import { AlbumSection } from "../components/AlbumSection";
-import { TimelineSection } from "@/components/TimelineSection";
-import { FamilyTreeSection } from "../components/FamilyTreeSection";
-import { ContentSliderSection } from "@/components/ContentSliderSection";
-import { TributesSection } from "@/components/TributesSection";
-import { ThemeProvider } from "../contexts/ThemeContext";
+} from "../../lib/types";
+import { AlbumSection } from "./components/AlbumSection";
+import { TimelineSection } from "./components/TimelineSection";
+import { FamilyTreeSection } from "./components/FamilyTreeSection";
+import { ContentSliderSection } from "./components/ContentSliderSection";
+import { TributesSection } from "./components/TributesSection";
+import { ThemeProvider } from "../../contexts/ThemeContext";
 
-const MemorialPage = () => {
-  const { memorial } = useLoaderData<typeof loadMemorial>() as {
-    memorial: Memorial;
-  };
-  const { slug } = useParams();
-
+// Shared component that can be used with or without router
+export const MemorialContent = ({
+  memorial,
+  slug,
+}: {
+  memorial: Memorial;
+  slug?: string;
+}) => {
   // Track if this memorial has been visited before to prevent animation replay
   const [hasBeenVisited, setHasBeenVisited] = useState(false);
 
   useEffect(() => {
-    const visitKey = `memorial-visited-${slug}`;
-    const visited = sessionStorage.getItem(visitKey);
+    if (slug) {
+      const visitKey = `memorial-visited-${slug}`;
+      const visited = sessionStorage.getItem(visitKey);
 
-    if (visited) {
-      setHasBeenVisited(true);
-    } else {
-      sessionStorage.setItem(visitKey, "true");
+      if (visited) {
+        setHasBeenVisited(true);
+      } else {
+        sessionStorage.setItem(visitKey, "true");
+      }
     }
   }, [slug]);
 
@@ -228,4 +232,14 @@ const MemorialPage = () => {
   );
 };
 
-export default MemorialPage;
+// Original router-based component
+const MemorialPublishedPage = () => {
+  const { memorial } = useLoaderData<typeof loadMemorial>() as {
+    memorial: Memorial;
+  };
+  const { slug } = useParams();
+
+  return <MemorialContent memorial={memorial} slug={slug} />;
+};
+
+export default MemorialPublishedPage;

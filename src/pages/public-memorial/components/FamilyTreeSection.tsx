@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
-import type { FamilyTreeMember } from "../lib/types";
+import type { FamilyTreeMember } from "../../../lib/types";
 import { SeeMoreButton } from "./SeeMoreButton";
-import { useTheme } from "../contexts/ThemeContext";
+import { useTheme } from "../../../contexts/ThemeContext";
 
 interface FamilyTreeSectionProps {
   title?: string;

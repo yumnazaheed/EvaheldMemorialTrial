@@ -1,8 +1,8 @@
 import { useNavigate, useParams } from "react-router";
-import { timeAgo, getInitials } from "../utils/timeAgo";
+import { timeAgo, getInitials } from "../../../utils/timeAgo";
 import { FaPlus } from "react-icons/fa";
 import { SeeMoreButton } from "./SeeMoreButton";
-import { useTheme } from "../contexts/ThemeContext";
+import { useTheme } from "../../../contexts/ThemeContext";
 
 interface Tributes {
   date?: string;

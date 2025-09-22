@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
-import type { AlbumPhoto } from "../lib/types";
+import type { AlbumPhoto } from "../../../lib/types";
 import { SeeMoreButton } from "./SeeMoreButton";
-import { useTheme } from "../contexts/ThemeContext";
+import { useTheme } from "../../../contexts/ThemeContext";
 
 interface AlbumSectionProps {
   title?: string;
