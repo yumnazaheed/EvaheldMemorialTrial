@@ -5,14 +5,11 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface FloatingActionButtonsProps {
-  colorTheme?: string;
-
   showCondolences?: boolean;
   showTribute?: boolean;
 }
 
 export const FloatingActionButtons = ({
-  colorTheme = "#6b7280",
   showCondolences = true,
   showTribute = true,
 }: FloatingActionButtonsProps) => {
@@ -51,7 +48,7 @@ export const FloatingActionButtons = ({
             <span
               className="text-white font-medium text-sm px-4 py-2 rounded-lg shadow-sm backdrop-blur-sm whitespace-nowrap"
               style={{
-                backgroundColor: colorTheme,
+                backgroundColor: "var(--theme-primary)",
                 boxShadow: "0 2px 8px rgba(0,0,0,0.15)",
               }}
             >
@@ -62,7 +59,7 @@ export const FloatingActionButtons = ({
                 setIsExpanded(false);
               }}
               style={{
-                backgroundColor: colorTheme,
+                backgroundColor: "var(--theme-primary)",
                 boxShadow: "0 2px 8px rgba(0,0,0,0.15)",
               }}
               className="w-14 h-14 rounded-full flex items-center justify-center text-white"
@@ -91,7 +88,7 @@ export const FloatingActionButtons = ({
             <span
               className="text-white font-medium text-sm px-4 py-2 rounded-lg shadow-sm backdrop-blur-sm whitespace-nowrap"
               style={{
-                backgroundColor: colorTheme,
+                backgroundColor: "var(--theme-primary)",
                 boxShadow: "0 2px 8px rgba(0,0,0,0.15)",
               }}
             >
@@ -102,7 +99,7 @@ export const FloatingActionButtons = ({
                 setIsExpanded(false);
               }}
               style={{
-                backgroundColor: colorTheme,
+                backgroundColor: "var(--theme-primary)",
                 boxShadow: "0 2px 8px rgba(0,0,0,0.15)",
               }}
               className="w-14 h-14 rounded-full flex items-center justify-center text-white"
@@ -122,7 +119,7 @@ export const FloatingActionButtons = ({
         onClick={handleMainButtonInteraction}
         className="w-14 h-14 rounded-full flex items-center justify-center"
         style={{
-          backgroundColor: colorTheme,
+          backgroundColor: "var(--theme-primary)",
           boxShadow: "0 4px 16px rgba(0,0,0,0.15)",
         }}
         aria-label="More Actions"

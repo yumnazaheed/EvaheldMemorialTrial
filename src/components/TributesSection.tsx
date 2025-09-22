@@ -2,6 +2,7 @@ import { useNavigate, useParams } from "react-router";
 import { timeAgo, getInitials } from "../utils/timeAgo";
 import { FaPlus } from "react-icons/fa";
 import { SeeMoreButton } from "./SeeMoreButton";
+import { useTheme } from "../contexts/ThemeContext";
 
 interface Tributes {
   date?: string;
@@ -18,7 +19,6 @@ interface TributesSectionProps {
   subheading?: string;
   category?: string;
   tributes?: Tributes[];
-  colorTheme?: string;
   memorial?: any; // Memorial data for navigation
 }
 
@@ -26,9 +26,9 @@ export const TributesSection = ({
   title,
   subheading,
   tributes = [],
-  colorTheme = "#662D91",
   memorial,
 }: TributesSectionProps) => {
+  const { theme } = useTheme();
   const navigate = useNavigate();
   const { slug } = useParams();
 
@@ -48,7 +48,11 @@ export const TributesSection = ({
           {title && (
             <h2
               className="text-2xl md:text-3xl mb-2"
-              style={{ color: colorTheme }}
+              style={{
+                color: theme.colors.primary,
+                fontFamily: theme.typography.headingFont,
+                fontWeight: theme.typography.headingWeight,
+              }}
             >
               {title}
             </h2>
@@ -63,7 +67,7 @@ export const TributesSection = ({
           <button
             className="inline-flex w-full cursor-pointer justify-center max-w-md  items-center gap-2 mb-4 rounded-md px-4 py-2 text-sm font-semibold transition-colors hover:opacity-90"
             style={{
-              backgroundColor: colorTheme,
+              backgroundColor: theme.colors.primary,
               color: "white",
             }}
           >
@@ -94,7 +98,7 @@ export const TributesSection = ({
                 ) : (
                   <div
                     className="w-10 h-10 rounded-full flex items-center justify-center text-white text-sm font-semibold flex-shrink-0"
-                    style={{ backgroundColor: colorTheme }}
+                    style={{ backgroundColor: theme.colors.primary }}
                   >
                     {getInitials(tribute.name)}
                   </div>
@@ -136,7 +140,6 @@ export const TributesSection = ({
                 },
               });
             }}
-            colorTheme={colorTheme}
           />
         )}
       </div>

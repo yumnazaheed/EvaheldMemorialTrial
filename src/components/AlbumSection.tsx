@@ -1,20 +1,20 @@
 import { useState, useRef, useEffect } from "react";
 import type { AlbumPhoto } from "../lib/types";
 import { SeeMoreButton } from "./SeeMoreButton";
+import { useTheme } from "../contexts/ThemeContext";
 
 interface AlbumSectionProps {
   title?: string;
   subheading?: string;
   photos?: AlbumPhoto[];
-  colorTheme?: string;
 }
 
 export const AlbumSection = ({
   title,
   subheading,
   photos,
-  colorTheme = "#662D91",
 }: AlbumSectionProps) => {
+  const { theme } = useTheme();
   const [expanded, setExpanded] = useState(false);
   const [needsExpansion, setNeedsExpansion] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -35,7 +35,11 @@ export const AlbumSection = ({
           {title && (
             <h2
               className="text-2xl md:text-3xl mb-2"
-              style={{ color: colorTheme }}
+              style={{
+                color: theme.colors.primary,
+                fontFamily: theme.typography.headingFont,
+                fontWeight: theme.typography.headingWeight,
+              }}
             >
               {title}
             </h2>
@@ -83,7 +87,6 @@ export const AlbumSection = ({
               <SeeMoreButton
                 expanded={expanded}
                 onToggle={() => setExpanded((v) => !v)}
-                colorTheme={colorTheme}
               />
             )}
           </div>

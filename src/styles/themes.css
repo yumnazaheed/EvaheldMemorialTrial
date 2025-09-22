@@ -1,0 +1,750 @@
+/* Import Google Fonts for all themes - must be first */
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Crimson+Text:wght@400;600&family=Merriweather:wght@400;700&family=Source+Serif+Pro:wght@400;600&family=Libre+Baskerville:wght@400;700&family=Cormorant+Garamond:wght@400;600&family=Old+Standard+TT:wght@400;700&family=Cinzel:wght@400;600&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&family=Poppins:wght@400;700&family=JetBrains+Mono:wght@400;600&family=Roboto:wght@400;500&family=Orbitron:wght@400;700&family=Rajdhani:wght@400;600&family=Source+Sans+Pro:wght@400;600&family=Nunito:wght@400;600&family=Montserrat:wght@400;500&family=Open+Sans:wght@400;600&family=Lato:wght@400;600&family=Dancing+Script:wght@400;600&family=Noto+Serif:wght@400;500&family=Noto+Sans:wght@400;500&family=Pacifico:wght@400&family=Quicksand:wght@400;600&family=Uncial+Antiqua:wght@400&family=Righteous:wght@400&family=Cinzel+Decorative:wght@400;600");
+
+/* Memorial Theme Styles - 30 Unique Themes */
+
+/* Base theme styles */
+.theme-container {
+  transition: all 0.3s ease;
+}
+
+/* CLASSIC THEMES */
+
+/* Traditional Elegance */
+.theme-traditional-elegance {
+  --theme-primary: #8b0000;
+  --theme-secondary: #daa520;
+  --theme-accent: #cd853f;
+  --theme-background: #fafafa;
+  --theme-text: #2c2c2c;
+  --theme-muted: #666666;
+  --theme-card-background: #ffffff;
+}
+
+.theme-traditional-elegance .profile-photo {
+  box-shadow: 0 8px 32px rgba(139, 0, 0, 0.2);
+}
+
+.theme-traditional-elegance section {
+  padding: 3.5rem 1rem;
+}
+
+/* Timeless Grace */
+.theme-timeless-grace {
+  --theme-primary: #1e3a8a;
+  --theme-secondary: #f59e0b;
+  --theme-accent: #8b5cf6;
+  --theme-background: #f8fafc;
+  --theme-text: #1f2937;
+  --theme-muted: #6b7280;
+  --theme-card-background: #ffffff;
+}
+
+.theme-timeless-grace .profile-photo {
+  box-shadow: 0 12px 24px rgba(30, 58, 138, 0.15);
+}
+
+/* Heritage */
+.theme-heritage-brown {
+  --theme-primary: #92400e;
+  --theme-secondary: #d97706;
+  --theme-accent: #f59e0b;
+  --theme-background: #fef7ed;
+  --theme-text: #451a03;
+  --theme-muted: #78716c;
+  --theme-card-background: #fffbeb;
+}
+
+.theme-heritage-brown section {
+  padding: 4rem 1rem;
+}
+
+.theme-heritage-brown .card-content {
+  border: 2px solid var(--theme-accent);
+}
+
+/* Memorial Garden */
+.theme-memorial-garden {
+  --theme-primary: #14532d;
+  --theme-secondary: #16a34a;
+  --theme-accent: #84cc16;
+  --theme-background: #f0fdf4;
+  --theme-text: #052e16;
+  --theme-muted: #4b5563;
+  --theme-card-background: #ffffff;
+}
+
+.theme-memorial-garden .profile-photo {
+  border-radius: 2rem;
+  box-shadow: 0 8px 32px rgba(20, 83, 45, 0.2);
+}
+
+/* Vintage Sepia */
+.theme-vintage-sepia {
+  --theme-primary: #8b4513;
+  --theme-secondary: #cd853f;
+  --theme-accent: #deb887;
+  --theme-background: #fdf6e3;
+  --theme-text: #5d4037;
+  --theme-muted: #8d6e63;
+  --theme-card-background: #faf0e6;
+}
+
+.theme-vintage-sepia .card-content {
+  border-radius: 0;
+  box-shadow: none;
+  border: 1px solid var(--theme-accent);
+}
+
+/* Royal Purple */
+.theme-royal-purple {
+  --theme-primary: #4c1d95;
+  --theme-secondary: #7c3aed;
+  --theme-accent: #a855f7;
+  --theme-background: #faf5ff;
+  --theme-text: #2d1b69;
+  --theme-muted: #6b7280;
+  --theme-card-background: #ffffff;
+}
+
+.theme-royal-purple section {
+  padding: 4rem 1rem;
+}
+
+.theme-royal-purple .card-content {
+  box-shadow: 0 20px 40px rgba(76, 29, 149, 0.15);
+}
+
+/* Classic Navy */
+.theme-classic-navy {
+  --theme-primary: #0f172a;
+  --theme-secondary: #1e40af;
+  --theme-accent: #3b82f6;
+  --theme-background: #f8fafc;
+  --theme-text: #0f172a;
+  --theme-muted: #64748b;
+  --theme-card-background: #ffffff;
+}
+
+.theme-classic-navy .card-content {
+  border: 1px solid var(--theme-accent);
+  border-radius: 0.5rem;
+}
+
+/* Warm Burgundy */
+.theme-warm-burgundy {
+  --theme-primary: #991b1b;
+  --theme-secondary: #dc2626;
+  --theme-accent: #f87171;
+  --theme-background: #fef2f2;
+  --theme-text: #7f1d1d;
+  --theme-muted: #6b7280;
+  --theme-card-background: #ffffff;
+}
+
+.theme-warm-burgundy .profile-photo {
+  border-radius: 50%;
+  box-shadow: 0 8px 32px rgba(153, 27, 27, 0.2);
+}
+
+/* MODERN THEMES */
+
+/* Minimalist White */
+.theme-minimalist-white {
+  --theme-primary: #000000;
+  --theme-secondary: #6366f1;
+  --theme-accent: #8b5cf6;
+  --theme-background: #ffffff;
+  --theme-text: #1f2937;
+  --theme-muted: #9ca3af;
+  --theme-card-background: #f9fafb;
+}
+
+.theme-minimalist-white section {
+  padding: 4rem 1rem;
+}
+
+.theme-minimalist-white .card-content {
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--theme-card-background);
+}
+
+.theme-minimalist-white .container-style {
+  max-width: 100%;
+  padding: 0 2rem;
+}
+
+/* Contemporary Dark */
+.theme-contemporary-dark {
+  --theme-primary: #ffffff;
+  --theme-secondary: #06b6d4;
+  --theme-accent: #0ea5e9;
+  --theme-background: #0f172a;
+  --theme-text: #f1f5f9;
+  --theme-muted: #64748b;
+  --theme-card-background: #1e293b;
+}
+
+.theme-contemporary-dark .card-content {
+  background: rgba(30, 41, 59, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.theme-contemporary-dark .profile-photo {
+  border-radius: 1rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Geometric Bold */
+.theme-geometric-bold {
+  --theme-primary: #dc2626;
+  --theme-secondary: #f59e0b;
+  --theme-accent: #8b5cf6;
+  --theme-background: #f8fafc;
+  --theme-text: #1f2937;
+  --theme-muted: #6b7280;
+  --theme-card-background: #ffffff;
+}
+
+.theme-geometric-bold section {
+  padding: 2rem 1rem;
+}
+
+.theme-geometric-bold .card-content {
+  border-radius: 0;
+  border: 2px solid var(--theme-primary);
+  box-shadow: 0 20px 40px rgba(220, 38, 38, 0.15);
+}
+
+.theme-geometric-bold .profile-photo {
+  border-radius: 0;
+  border: 4px solid var(--theme-secondary);
+}
+
+/* Tech Gradient */
+.theme-tech-gradient {
+  --theme-primary: #4f46e5;
+  --theme-secondary: #06b6d4;
+  --theme-accent: #8b5cf6;
+  --theme-background: #f8fafc;
+  --theme-text: #1e293b;
+  --theme-muted: #64748b;
+  --theme-card-background: #ffffff;
+}
+
+.theme-tech-gradient .card-content {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(79, 70, 229, 0.2);
+  border-radius: 1rem;
+  box-shadow: 0 8px 32px rgba(79, 70, 229, 0.1);
+}
+
+.theme-tech-gradient .profile-photo {
+  border-radius: 1rem;
+  background: linear-gradient(
+    135deg,
+    var(--theme-primary),
+    var(--theme-secondary)
+  );
+  padding: 4px;
+}
+
+/* Monochrome Modern */
+.theme-monochrome-modern {
+  --theme-primary: #374151;
+  --theme-secondary: #6b7280;
+  --theme-accent: #9ca3af;
+  --theme-background: #f9fafb;
+  --theme-text: #111827;
+  --theme-muted: #6b7280;
+  --theme-card-background: #ffffff;
+}
+
+.theme-monochrome-modern section {
+  padding: 4rem 1rem;
+}
+
+.theme-monochrome-modern .card-content {
+  border-radius: 0.5rem;
+  box-shadow: 0 8px 16px rgba(55, 65, 81, 0.1);
+}
+
+.theme-monochrome-modern .container-style {
+  max-width: 100%;
+  padding: 0 2rem;
+}
+
+/* Neon Cyber */
+.theme-neon-cyber {
+  --theme-primary: #00ff88;
+  --theme-secondary: #00bfff;
+  --theme-accent: #ff1493;
+  --theme-background: #0a0a0a;
+  --theme-text: #ffffff;
+  --theme-muted: #888888;
+  --theme-card-background: #1a1a1a;
+}
+
+.theme-neon-cyber .card-content {
+  border-radius: 0;
+  border: 2px solid var(--theme-primary);
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.3),
+    inset 0 0 20px rgba(0, 255, 136, 0.1);
+  background: var(--theme-card-background);
+}
+
+.theme-neon-cyber .profile-photo {
+  border-radius: 0;
+  border: 4px solid var(--theme-primary);
+  box-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
+}
+
+.theme-neon-cyber h1,
+.theme-neon-cyber h2,
+.theme-neon-cyber h3 {
+  text-shadow: 0 0 10px currentColor;
+}
+
+/* Clean Slate */
+.theme-clean-slate {
+  --theme-primary: #1f2937;
+  --theme-secondary: #3b82f6;
+  --theme-accent: #10b981;
+  --theme-background: #ffffff;
+  --theme-text: #374151;
+  --theme-muted: #9ca3af;
+  --theme-card-background: #f9fafb;
+}
+
+.theme-clean-slate .card-content {
+  border-radius: 1rem;
+  box-shadow: none;
+  background: var(--theme-card-background);
+}
+
+.theme-clean-slate .profile-photo {
+  border-radius: 1rem;
+}
+
+/* Glass Morphism */
+.theme-glass-morphism {
+  --theme-primary: #6366f1;
+  --theme-secondary: #8b5cf6;
+  --theme-accent: #ec4899;
+  --theme-background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --theme-text: #ffffff;
+  --theme-muted: #e5e7eb;
+  --theme-card-background: rgba(255, 255, 255, 0.1);
+}
+
+.theme-glass-morphism .card-content {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 1rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.theme-glass-morphism .profile-photo {
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+/* NATURE THEMES */
+
+/* Ocean Memories */
+.theme-ocean-memories {
+  --theme-primary: #0891b2;
+  --theme-secondary: #06b6d4;
+  --theme-accent: #67e8f9;
+  --theme-background: #f0f9ff;
+  --theme-text: #0c4a6e;
+  --theme-muted: #0369a1;
+  --theme-card-background: #ffffff;
+}
+
+.theme-ocean-memories .card-content {
+  border-radius: 1rem;
+  box-shadow: 0 8px 32px rgba(8, 145, 178, 0.15);
+  background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+}
+
+.theme-ocean-memories .profile-photo {
+  border-radius: 50%;
+  box-shadow: 0 8px 32px rgba(8, 145, 178, 0.2);
+}
+
+/* Mountain Serenity */
+.theme-mountain-serenity {
+  --theme-primary: #78716c;
+  --theme-secondary: #a8a29e;
+  --theme-accent: #d6d3d1;
+  --theme-background: #fafaf9;
+  --theme-text: #44403c;
+  --theme-muted: #78716c;
+  --theme-card-background: #ffffff;
+}
+
+.theme-mountain-serenity section {
+  padding: 4rem 1rem;
+}
+
+.theme-mountain-serenity .card-content {
+  border-radius: 1rem;
+  box-shadow: 0 8px 32px rgba(120, 113, 108, 0.15);
+}
+
+.theme-mountain-serenity .profile-photo {
+  border-radius: 1rem;
+  box-shadow: 0 8px 32px rgba(120, 113, 108, 0.2);
+}
+
+/* Sunset Tribute */
+.theme-sunset-tribute {
+  --theme-primary: #ea580c;
+  --theme-secondary: #f97316;
+  --theme-accent: #fed7aa;
+  --theme-background: #fff7ed;
+  --theme-text: #9a3412;
+  --theme-muted: #c2410c;
+  --theme-card-background: #ffffff;
+}
+
+.theme-sunset-tribute .card-content {
+  border-radius: 1rem;
+  box-shadow: 0 8px 32px rgba(234, 88, 12, 0.15);
+  background: linear-gradient(135deg, #ffffff 0%, #fff7ed 100%);
+}
+
+.theme-sunset-tribute .profile-photo {
+  border-radius: 50%;
+  box-shadow: 0 8px 32px rgba(234, 88, 12, 0.2);
+}
+
+/* Forest Whispers */
+.theme-forest-whispers {
+  --theme-primary: #166534;
+  --theme-secondary: #16a34a;
+  --theme-accent: #84cc16;
+  --theme-background: #f0fdf4;
+  --theme-text: #14532d;
+  --theme-muted: #15803d;
+  --theme-card-background: #ffffff;
+}
+
+.theme-forest-whispers .card-content {
+  border-radius: 1rem;
+  box-shadow: 0 8px 32px rgba(22, 101, 52, 0.15);
+}
+
+.theme-forest-whispers .profile-photo {
+  border-radius: 50%;
+  box-shadow: 0 8px 32px rgba(22, 101, 52, 0.2);
+}
+
+/* Lavender Fields */
+.theme-lavender-fields {
+  --theme-primary: #7c3aed;
+  --theme-secondary: #a855f7;
+  --theme-accent: #c4b5fd;
+  --theme-background: #faf5ff;
+  --theme-text: #581c87;
+  --theme-muted: #7c3aed;
+  --theme-card-background: #ffffff;
+}
+
+.theme-lavender-fields .card-content {
+  border-radius: 1rem;
+  box-shadow: 0 8px 32px rgba(124, 58, 237, 0.15);
+}
+
+.theme-lavender-fields .profile-photo {
+  border-radius: 50%;
+  box-shadow: 0 8px 32px rgba(124, 58, 237, 0.2);
+}
+
+/* Autumn Leaves */
+.theme-autumn-leaves {
+  --theme-primary: #b45309;
+  --theme-secondary: #d97706;
+  --theme-accent: #fbbf24;
+  --theme-background: #fffbeb;
+  --theme-text: #92400e;
+  --theme-muted: #a16207;
+  --theme-card-background: #ffffff;
+}
+
+.theme-autumn-leaves .card-content {
+  border-radius: 1rem;
+  box-shadow: 0 8px 32px rgba(180, 83, 9, 0.15);
+}
+
+.theme-autumn-leaves .profile-photo {
+  border-radius: 50%;
+  box-shadow: 0 8px 32px rgba(180, 83, 9, 0.2);
+}
+
+/* Cherry Blossom */
+.theme-cherry-blossom {
+  --theme-primary: #be185d;
+  --theme-secondary: #ec4899;
+  --theme-accent: #f9a8d4;
+  --theme-background: #fdf2f8;
+  --theme-text: #9d174d;
+  --theme-muted: #be185d;
+  --theme-card-background: #ffffff;
+}
+
+.theme-cherry-blossom .card-content {
+  border-radius: 1rem;
+  box-shadow: 0 8px 32px rgba(190, 24, 93, 0.15);
+}
+
+.theme-cherry-blossom .profile-photo {
+  border-radius: 50%;
+  box-shadow: 0 8px 32px rgba(190, 24, 93, 0.2);
+}
+
+/* ARTISTIC THEMES */
+
+/* Watercolor Dreams */
+.theme-watercolor-dreams {
+  --theme-primary: #8b5cf6;
+  --theme-secondary: #06b6d4;
+  --theme-accent: #f472b6;
+  --theme-background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+  --theme-text: #374151;
+  --theme-muted: #6b7280;
+  --theme-card-background: rgba(255, 255, 255, 0.8);
+}
+
+.theme-watercolor-dreams .card-content {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 1rem;
+  box-shadow: 0 8px 32px rgba(139, 92, 246, 0.1);
+}
+
+.theme-watercolor-dreams .profile-photo {
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(5px);
+}
+
+/* Vintage Newspaper */
+.theme-vintage-newspaper {
+  --theme-primary: #374151;
+  --theme-secondary: #6b7280;
+  --theme-accent: #d1d5db;
+  --theme-background: #f9fafb;
+  --theme-text: #1f2937;
+  --theme-muted: #6b7280;
+  --theme-card-background: #ffffff;
+}
+
+.theme-vintage-newspaper section {
+  padding: 2rem 1rem;
+}
+
+.theme-vintage-newspaper .card-content {
+  border-radius: 0;
+  border: 2px solid var(--theme-primary);
+  box-shadow: none;
+  background: var(--theme-card-background);
+}
+
+.theme-vintage-newspaper .profile-photo {
+  border-radius: 0;
+  border: 4px solid var(--theme-primary);
+}
+
+/* Art Deco Gold */
+.theme-art-deco-gold {
+  --theme-primary: #d97706;
+  --theme-secondary: #f59e0b;
+  --theme-accent: #fcd34d;
+  --theme-background: #1f2937;
+  --theme-text: #f9fafb;
+  --theme-muted: #d1d5db;
+  --theme-card-background: #374151;
+}
+
+.theme-art-deco-gold section {
+  padding: 4rem 1rem;
+}
+
+.theme-art-deco-gold .card-content {
+  border-radius: 0;
+  border: 2px solid var(--theme-primary);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  background: var(--theme-card-background);
+}
+
+.theme-art-deco-gold .profile-photo {
+  border-radius: 0;
+  border: 4px solid var(--theme-primary);
+  box-shadow: 0 0 30px rgba(217, 119, 6, 0.5);
+}
+
+.theme-art-deco-gold h1,
+.theme-art-deco-gold h2 {
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Stained Glass */
+.theme-stained-glass {
+  --theme-primary: #7c2d12;
+  --theme-secondary: #dc2626;
+  --theme-accent: #f59e0b;
+  --theme-background: #fef7ed;
+  --theme-text: #7c2d12;
+  --theme-muted: #a16207;
+  --theme-card-background: rgba(255, 255, 255, 0.9);
+}
+
+.theme-stained-glass .card-content {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border: 2px solid var(--theme-secondary);
+  border-radius: 1rem;
+  box-shadow: 0 20px 40px rgba(124, 45, 18, 0.2);
+}
+
+.theme-stained-glass .profile-photo {
+  border-radius: 50%;
+  border: 4px solid var(--theme-secondary);
+  box-shadow: 0 0 20px rgba(220, 38, 38, 0.3);
+}
+
+/* Impressionist Soft */
+.theme-impressionist-soft {
+  --theme-primary: #6366f1;
+  --theme-secondary: #a855f7;
+  --theme-accent: #f472b6;
+  --theme-background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+  --theme-text: #4c1d95;
+  --theme-muted: #7c3aed;
+  --theme-card-background: rgba(255, 255, 255, 0.7);
+}
+
+.theme-impressionist-soft .card-content {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 1rem;
+  box-shadow: 0 8px 32px rgba(99, 102, 241, 0.1);
+}
+
+.theme-impressionist-soft .profile-photo {
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(5px);
+}
+
+/* Abstract Modern */
+.theme-abstract-modern {
+  --theme-primary: #ec4899;
+  --theme-secondary: #8b5cf6;
+  --theme-accent: #06b6d4;
+  --theme-background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --theme-text: #ffffff;
+  --theme-muted: #e5e7eb;
+  --theme-card-background: rgba(255, 255, 255, 0.1);
+}
+
+.theme-abstract-modern section {
+  padding: 2rem 1rem;
+}
+
+.theme-abstract-modern .card-content {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 1rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.theme-abstract-modern .profile-photo {
+  border-radius: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+.theme-abstract-modern .container-style {
+  max-width: 100%;
+  padding: 0 1rem;
+}
+
+/* Renaissance Classic */
+.theme-renaissance-classic {
+  --theme-primary: #92400e;
+  --theme-secondary: #d97706;
+  --theme-accent: #f59e0b;
+  --theme-background: #fffbeb;
+  --theme-text: #78350f;
+  --theme-muted: #a16207;
+  --theme-card-background: #ffffff;
+}
+
+.theme-renaissance-classic section {
+  padding: 4rem 1rem;
+}
+
+.theme-renaissance-classic .card-content {
+  border-radius: 0.5rem;
+  box-shadow: 0 8px 32px rgba(146, 64, 14, 0.15);
+}
+
+.theme-renaissance-classic .profile-photo {
+  border-radius: 50%;
+  box-shadow: 0 8px 32px rgba(146, 64, 14, 0.2);
+}
+
+/* Responsive adjustments for all themes */
+@media (max-width: 768px) {
+  .theme-container section {
+    padding: 2rem 1rem !important;
+  }
+
+  .theme-container .container-style {
+    padding: 0 1rem !important;
+  }
+}
+
+/* Animation enhancements for artistic themes */
+.theme-watercolor-dreams,
+.theme-impressionist-soft,
+.theme-glass-morphism {
+  animation: subtle-float 6s ease-in-out infinite;
+}
+
+@keyframes subtle-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Hover effects for interactive elements */
+.theme-container button:hover {
+  transform: translateY(-2px);
+  transition: all 0.3s ease;
+}
+
+.theme-neon-cyber button:hover {
+  box-shadow: 0 0 20px currentColor;
+}
+
+.theme-art-deco-gold button:hover {
+  box-shadow: 0 8px 25px rgba(217, 119, 6, 0.4);
+}

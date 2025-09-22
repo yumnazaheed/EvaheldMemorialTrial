@@ -9,7 +9,7 @@ export const fetchMemorialBySlug = async (slug: string): Promise<Memorial> => {
         addTribute: true,
         share: true,
       },
-      colorTheme: "#662D91",
+      themeId: "clean-slate",
       backgroundPhoto:
         "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=60",
       profilePhoto: "https://i.pravatar.cc/200?img=12",
@@ -297,7 +297,6 @@ Michelle`,
         addTribute: true,
         share: true,
       },
-      colorTheme: "#662D91",
       backgroundPhoto:
         "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=60",
       profilePhoto: "https://i.pravatar.cc/200?img=12",
@@ -617,6 +616,94 @@ The Doe Family`,
               photo: "https://i.pravatar.cc/200?img=68",
             },
           ],
+        },
+      ],
+    },
+    "maria-santos": {
+      actionButtons: {
+        sendCondolences: true,
+        addTribute: true,
+        share: true,
+      },
+      themeId: "ocean-memories",
+      backgroundPhoto:
+        "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1600&q=60",
+      profilePhoto: "https://i.pravatar.cc/200?img=25",
+      memorialHeader: "In Loving Memory",
+      fullName: "Maria Santos",
+      dob: "1942-03-15",
+      dod: "2023-08-12",
+      quote: "Like the ocean waves, her love was endless and eternal.",
+      birthLocation: "Lisbon, Portugal",
+      burialLocation: "Oceanview Cemetery\nSan Francisco, CA",
+      deathLocation: "San Francisco, CA",
+      sections: [
+        {
+          type: "textSection",
+          order: 1,
+          title: "A Life Well Lived",
+          subheading: "Remembering Maria's incredible journey",
+          bodyText:
+            "Maria Santos was a beacon of light in our community. Her passion for marine biology and ocean conservation inspired countless students and colleagues throughout her 40-year career as a professor at UC San Francisco.\n\nShe dedicated her life to understanding and protecting our oceans, publishing over 50 research papers and mentoring hundreds of students who now carry on her legacy worldwide.",
+        },
+      ],
+    },
+    "david-chen": {
+      actionButtons: {
+        sendCondolences: true,
+        addTribute: true,
+        share: true,
+      },
+      themeId: "minimalist-white",
+      backgroundPhoto:
+        "https://images.unsplash.com/photo-1486312338219-ce68e2c6b7d3?auto=format&fit=crop&w=1600&q=60",
+      profilePhoto: "https://i.pravatar.cc/200?img=33",
+      memorialHeader: "Celebrating",
+      fullName: "David Chen",
+      dob: "1985-07-22",
+      dod: "2024-01-05",
+      quote: "Innovation is born from the courage to think differently.",
+      birthLocation: "Taipei, Taiwan",
+      burialLocation: "Mountain View Cemetery\nPalo Alto, CA",
+      deathLocation: "Palo Alto, CA",
+      sections: [
+        {
+          type: "textSection",
+          order: 1,
+          title: "Tech Visionary",
+          subheading: "Pioneering the future of technology",
+          bodyText:
+            "David was a brilliant software engineer and entrepreneur who co-founded three successful startups in Silicon Valley. His innovative approach to artificial intelligence and machine learning has left an indelible mark on the tech industry.\n\nBeyond his professional achievements, David was known for his mentorship of young engineers and his commitment to making technology accessible to underserved communities.",
+        },
+      ],
+    },
+    "elena-rossi": {
+      actionButtons: {
+        sendCondolences: true,
+        addTribute: true,
+        share: true,
+      },
+      themeId: "watercolor-dreams",
+      backgroundPhoto:
+        "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=1600&q=60",
+      profilePhoto: "https://i.pravatar.cc/200?img=44",
+      memorialHeader: "Remembering",
+      fullName: "Elena Rossi",
+      dob: "1955-11-08",
+      dod: "2023-12-20",
+      quote:
+        "Art is the language of the soul, speaking what words cannot express.",
+      birthLocation: "Florence, Italy",
+      burialLocation: "Père Lachaise Cemetery\nParis, France",
+      deathLocation: "Paris, France",
+      sections: [
+        {
+          type: "textSection",
+          order: 1,
+          title: "Master Artist",
+          subheading: "A lifetime devoted to beauty and creativity",
+          bodyText:
+            "Elena Rossi was a renowned painter whose watercolor masterpieces graced galleries across Europe and North America. Her unique style, blending classical techniques with contemporary themes, earned her international acclaim.\n\nShe taught at the École des Beaux-Arts in Paris for over 20 years, inspiring a new generation of artists with her passion for color, light, and emotional expression through art.",
         },
       ],
     },

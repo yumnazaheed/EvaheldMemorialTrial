@@ -1,11 +1,9 @@
 import { useState } from "react";
 import { Share2, Copy, Check } from "lucide-react";
+import { useTheme } from "../contexts/ThemeContext";
 
-interface ShareButtonProps {
-  colorTheme?: string;
-}
-
-export const ShareButton = ({ colorTheme = "#6b7280" }: ShareButtonProps) => {
+export const ShareButton = () => {
+  const { theme } = useTheme();
   const [showTooltip, setShowTooltip] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -55,9 +53,9 @@ export const ShareButton = ({ colorTheme = "#6b7280" }: ShareButtonProps) => {
         aria-label="Share memorial"
       >
         {copied ? (
-          <Check className="w-4 h-4" style={{ color: colorTheme }} />
+          <Check className="w-4 h-4" style={{ color: theme.colors.primary }} />
         ) : (
-          <Share2 className="w-4 h-4" style={{ color: colorTheme }} />
+          <Share2 className="w-4 h-4" style={{ color: theme.colors.primary }} />
         )}
       </button>
 
@@ -72,13 +70,16 @@ export const ShareButton = ({ colorTheme = "#6b7280" }: ShareButtonProps) => {
           {copied ? (
             <span
               className="flex items-center gap-2"
-              style={{ color: colorTheme }}
+              style={{ color: theme.colors.primary }}
             >
-              <Copy className="w-3 h-3 " style={{ color: colorTheme }} />
+              <Copy
+                className="w-3 h-3 "
+                style={{ color: theme.colors.primary }}
+              />
               Link copied!
             </span>
           ) : (
-            <span style={{ color: colorTheme }}>Share memorial</span>
+            <span style={{ color: theme.colors.primary }}>Share memorial</span>
           )}
           <div className="absolute -top-1 right-3 w-2 h-2 rotate-45 bg-gray-100"></div>
         </div>

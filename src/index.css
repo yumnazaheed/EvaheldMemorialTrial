@@ -1,3 +1,5 @@
+@import "./styles/themes.css";
+
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -127,4 +129,8 @@
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
   }
+}
+
+button {
+  cursor: pointer;
 }

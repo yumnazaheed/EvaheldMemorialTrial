@@ -1,12 +1,12 @@
 import { useState, useRef, useEffect } from "react";
 import type { FamilyTreeMember } from "../lib/types";
 import { SeeMoreButton } from "./SeeMoreButton";
+import { useTheme } from "../contexts/ThemeContext";
 
 interface FamilyTreeSectionProps {
   title?: string;
   subheading?: string;
   members?: FamilyTreeMember[];
-  colorTheme?: string;
 }
 
 // Family relationship categories with their relationships and display order
@@ -111,8 +111,8 @@ export const FamilyTreeSection = ({
   title = "Family Tree",
   subheading,
   members = [],
-  colorTheme = "#662D91",
 }: FamilyTreeSectionProps) => {
+  const { theme } = useTheme();
   const [expanded, setExpanded] = useState(false);
   const [needsExpansion, setNeedsExpansion] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -210,7 +210,11 @@ export const FamilyTreeSection = ({
           {title && (
             <h2
               className="text-2xl md:text-3xl mb-2"
-              style={{ color: colorTheme }}
+              style={{
+                color: theme.colors.primary,
+                fontFamily: theme.typography.headingFont,
+                fontWeight: theme.typography.headingWeight,
+              }}
             >
               {title}
             </h2>
@@ -227,7 +231,7 @@ export const FamilyTreeSection = ({
             <div key={group.category} className="mx-auto max-w-6xl">
               <h3
                 className="text-lg md:text-xl font-medium mb-4 text-center"
-                style={{ color: colorTheme }}
+                style={{ color: theme.colors.primary }}
               >
                 {group.displayName}
               </h3>
@@ -265,7 +269,7 @@ export const FamilyTreeSection = ({
                           {member.relationship && (
                             <p
                               className="text-xs capitalize font-medium"
-                              style={{ color: colorTheme }}
+                              style={{ color: theme.colors.primary }}
                             >
                               {member.relationship}
                             </p>
@@ -326,7 +330,7 @@ export const FamilyTreeSection = ({
                           {member.relationship && (
                             <p
                               className="text-sm capitalize font-medium"
-                              style={{ color: colorTheme }}
+                              style={{ color: theme.colors.primary }}
                             >
                               {member.relationship}
                             </p>
@@ -361,7 +365,6 @@ export const FamilyTreeSection = ({
           <SeeMoreButton
             expanded={expanded}
             onToggle={() => setExpanded((v) => !v)}
-            colorTheme={colorTheme}
           />
         )}
       </div>

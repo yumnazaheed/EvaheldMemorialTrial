@@ -2,20 +2,20 @@ import type { ReactNode } from "react";
 
 interface AlternatingSectionProps {
   children: ReactNode;
-  colorTheme?: string;
   hasBackground?: boolean;
 }
 
 export const AlternatingSection = ({
   children,
-  colorTheme = "#662D91",
   hasBackground = true,
 }: AlternatingSectionProps) => {
   return (
     <div
       className="relative"
       style={{
-        backgroundColor: hasBackground ? `${colorTheme}20` : "transparent",
+        backgroundColor: hasBackground
+          ? "color-mix(in srgb, var(--theme-primary) 12%, transparent)"
+          : "transparent",
       }}
     >
       {hasBackground && (
@@ -29,7 +29,7 @@ export const AlternatingSection = ({
             >
               <path
                 d="M0,0 C300,30 900,30 1200,0 L1200,30 L0,30 Z"
-                fill={`${colorTheme}20`}
+                fill="color-mix(in srgb, var(--theme-primary) 12%, transparent)"
               />
             </svg>
           </div>
@@ -42,7 +42,7 @@ export const AlternatingSection = ({
             >
               <path
                 d="M0,30 C300,0 900,0 1200,30 L1200,0 L0,0 Z"
-                fill={`${colorTheme}20`}
+                fill="color-mix(in srgb, var(--theme-primary) 12%, transparent)"
               />
             </svg>
           </div>

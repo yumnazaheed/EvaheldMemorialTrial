@@ -6,6 +6,7 @@ import TributesPage from "./pages/tributes.tsx";
 import ErrorBoundary from "./components/ErrorBoundary.tsx";
 import { createBrowserRouter, RouterProvider } from "react-router";
 import { loadMemorial } from "./lib/loader.ts";
+import ThemeDemoPage from "./pages/theme-demo.tsx";
 
 const router = createBrowserRouter([
   {
@@ -23,6 +24,10 @@ const router = createBrowserRouter([
     path: "/memorial/:slug/tributes",
     element: <TributesPage />,
     errorElement: <ErrorBoundary />,
+  },
+  {
+    path: "/theme-demo",
+    element: <ThemeDemoPage />,
   },
   {
     path: "*",

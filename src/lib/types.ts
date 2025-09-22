@@ -108,7 +108,7 @@ export type Section =
 
 export interface Memorial {
   actionButtons?: ActionButtons;
-  colorTheme?: string;
+  themeId?: string;
   backgroundPhoto?: string;
   profilePhoto?: string;
   memorialHeader?: string;

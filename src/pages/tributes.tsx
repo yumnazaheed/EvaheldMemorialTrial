@@ -4,17 +4,17 @@ import { ArrowLeft, Filter } from "lucide-react";
 import { timeAgo, getInitials } from "../utils/timeAgo";
 import type { Memorial } from "../lib/types";
 import { FaPlus } from "react-icons/fa";
+import { ThemeProvider, useTheme } from "../contexts/ThemeContext";
 
 // Component for expandable text with see more/less functionality
 const ExpandableText = ({
   text,
   maxLength = 200,
-  colorTheme,
 }: {
   text: string;
   maxLength?: number;
-  colorTheme: string;
 }) => {
+  const { theme } = useTheme();
   const [isExpanded, setIsExpanded] = useState(false);
 
   if (text.length <= maxLength) {
@@ -31,7 +31,7 @@ const ExpandableText = ({
       <button
         onClick={() => setIsExpanded(!isExpanded)}
         className="text-xs font-medium mt-1 hover:underline transition-colors"
-        style={{ color: colorTheme }}
+        style={{ color: theme.colors.primary }}
       >
         {isExpanded ? "See less" : "See more"}
       </button>
@@ -49,16 +49,16 @@ interface Tributes {
   photo?: string;
 }
 
-const TributesPage = () => {
+const TributesPageContent = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  const { theme } = useTheme();
 
   // Get memorial data and tributes from location state or load from API
   const memorial = location.state?.memorial as Memorial;
   const tributes = (location.state?.tributes as Tributes[]) || [];
   const title = location.state?.title as string;
-  const colorTheme = memorial?.colorTheme || "#662D91";
 
   // Get unique categories from tributes
   const categories = useMemo(() => {
@@ -109,12 +109,12 @@ const TributesPage = () => {
                 src={memorial.profilePhoto}
                 alt={memorial.fullName || "Profile"}
                 className="w-14 h-14 rounded-full object-cover border-3 shadow-md"
-                style={{ borderColor: colorTheme }}
+                style={{ borderColor: theme.colors.primary }}
               />
             ) : (
               <div
                 className="w-14 h-14 rounded-full flex items-center justify-center text-white text-lg font-semibold shadow-md"
-                style={{ backgroundColor: colorTheme }}
+                style={{ backgroundColor: theme.colors.primary }}
               >
                 {memorial?.fullName
                   ? memorial.fullName
@@ -135,7 +135,7 @@ const TributesPage = () => {
             onClick={handleBack}
             className="inline-flex items-center cursor-pointer gap-2 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-gray-50 transition-all duration-200 border border-gray-200"
             style={{
-              color: colorTheme,
+              color: theme.colors.primary,
             }}
           >
             <ArrowLeft className="w-4 h-4" />
@@ -148,7 +148,7 @@ const TributesPage = () => {
           <div className="flex flex-col md:flex-row justify-between gap-4">
             <h1
               className="text-2xl font-bold text-center md:text-left"
-              style={{ color: colorTheme }}
+              style={{ color: theme.colors.primary }}
             >
               {title || "Tributes"}
             </h1>
@@ -195,7 +195,7 @@ const TributesPage = () => {
               <button
                 className="inline-flex w-full cursor-pointer justify-center md:w-max  items-center gap-2 mb-4 rounded-md px-4 py-2 text-sm font-semibold transition-colors hover:opacity-90"
                 style={{
-                  backgroundColor: colorTheme,
+                  backgroundColor: theme.colors.primary,
                   color: "white",
                 }}
               >
@@ -226,7 +226,7 @@ const TributesPage = () => {
                     ) : (
                       <div
                         className="w-12 h-12 rounded-full flex items-center justify-center text-white text-sm font-semibold flex-shrink-0"
-                        style={{ backgroundColor: colorTheme }}
+                        style={{ backgroundColor: theme.colors.primary }}
                       >
                         {getInitials(tribute.name)}
                       </div>
@@ -259,10 +259,7 @@ const TributesPage = () => {
                   {/* Text body under the photo */}
                   {tribute.text && (
                     <div className="ml-0">
-                      <ExpandableText
-                        text={tribute.text}
-                        colorTheme={colorTheme}
-                      />
+                      <ExpandableText text={tribute.text} />
                     </div>
                   )}
                 </div>
@@ -272,6 +269,18 @@ const TributesPage = () => {
         )}
       </div>
     </div>
+  );
+};
+
+const TributesPage = () => {
+  const location = useLocation();
+  const memorial = location.state?.memorial as Memorial;
+  const themeId = memorial?.themeId || "traditional-elegance";
+
+  return (
+    <ThemeProvider themeId={themeId}>
+      <TributesPageContent />
+    </ThemeProvider>
   );
 };
 

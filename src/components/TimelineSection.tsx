@@ -1,25 +1,20 @@
-export interface TimelineEvent {
-  date: string;
-  caption?: string;
-  photo?: string;
-}
+import { useState, useRef, useEffect } from "react";
+import type { TimelineEvent } from "../lib/types";
+import { SeeMoreButton } from "./SeeMoreButton";
+import { useTheme } from "../contexts/ThemeContext";
 
 interface TimelineSectionProps {
   title?: string;
   subheading?: string;
   events?: TimelineEvent[];
-  colorTheme?: string;
 }
-
-import { useEffect, useRef, useState } from "react";
-import { SeeMoreButton } from "./SeeMoreButton";
 
 export const TimelineSection = ({
   title,
   subheading,
   events,
-  colorTheme = "#662D91",
 }: TimelineSectionProps) => {
+  const { theme } = useTheme();
   if (!title && !subheading && !events) return null;
 
   const [expanded, setExpanded] = useState(false);
@@ -132,7 +127,11 @@ export const TimelineSection = ({
           {title && (
             <h2
               className="text-2xl md:text-3xl mb-2"
-              style={{ color: colorTheme }}
+              style={{
+                color: theme.colors.primary,
+                fontFamily: theme.typography.headingFont,
+                fontWeight: theme.typography.headingWeight,
+              }}
             >
               {title}
             </h2>
@@ -162,7 +161,7 @@ export const TimelineSection = ({
                       <div
                         className="absolute left-4 w-10 h-10 text-xs text-white font-medium rounded-full z-10 flex items-center justify-center transform -translate-x-1/2"
                         style={{
-                          backgroundColor: colorTheme,
+                          backgroundColor: theme.colors.primary,
                           top: `${position.start - 20}px`, // Above the first card
                         }}
                       >
@@ -172,7 +171,7 @@ export const TimelineSection = ({
                       <div
                         className="absolute left-4 w-0.5 z-0"
                         style={{
-                          backgroundColor: colorTheme,
+                          backgroundColor: theme.colors.primary,
                           top: `${position.start + 20}px`, // Start at horizontal line level
                           height: `${position.end - (position.start + 28)}px`,
                         }}
@@ -196,7 +195,7 @@ export const TimelineSection = ({
                     {/* Horizontal connecting line */}
                     <div
                       className="absolute left-0 top-1/2 w-8 h-0.5 -translate-y-1/2 -translate-x-8 z-20"
-                      style={{ backgroundColor: colorTheme }}
+                      style={{ backgroundColor: theme.colors.primary }}
                     ></div>
                     <div className="flex flex-col bg-white rounded-xl shadow border border-gray-100 overflow-hidden break-inside-avoid relative">
                       {event.photo && (
@@ -215,7 +214,7 @@ export const TimelineSection = ({
                     </div>
                     <div
                       className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-11 z-20 text-xs"
-                      style={{ color: colorTheme }}
+                      style={{ color: theme.colors.primary }}
                     >
                       {getYearFromDate(event.date)}
                     </div>
@@ -231,7 +230,6 @@ export const TimelineSection = ({
             <SeeMoreButton
               expanded={expanded}
               onToggle={() => setExpanded((v) => !v)}
-              colorTheme={colorTheme}
             />
           )}
         </div>

@@ -7,14 +7,12 @@ interface ContentSliderSectionProps {
   title?: string;
   subheading?: string;
   content?: ContentItem[];
-  colorTheme?: string;
 }
 
 export const ContentSliderSection = ({
   title,
   subheading,
   content,
-  colorTheme = "#662D91",
 }: ContentSliderSectionProps) => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -35,7 +33,7 @@ export const ContentSliderSection = ({
     setCurrentIndex(index);
   };
 
-  const renderMediaItem = (item: ContentItem, index: number) => {
+  const renderMediaItem = (item: ContentItem) => {
     if (item.type === "video") {
       return (
         <div className="relative w-full aspect-video bg-black rounded-xl overflow-hidden">
@@ -66,7 +64,7 @@ export const ContentSliderSection = ({
           {title && (
             <h2
               className="text-2xl md:text-3xl mb-2"
-              style={{ color: colorTheme }}
+              style={{ color: "var(--theme-primary)" }}
             >
               {title}
             </h2>
@@ -91,7 +89,7 @@ export const ContentSliderSection = ({
                   transition={{ duration: 0.3, ease: "easeInOut" }}
                   className="w-full"
                 >
-                  {renderMediaItem(content[currentIndex], currentIndex)}
+                  {renderMediaItem(content[currentIndex])}
                 </motion.div>
               </AnimatePresence>
 
@@ -101,14 +99,14 @@ export const ContentSliderSection = ({
                   <button
                     onClick={goToPrevious}
                     className="absolute left-2 top-1/2 -translate-y-1/2 bg-white bg-opacity-90 hover:bg-opacity-100 rounded-full p-2 shadow-lg transition-all duration-200 z-10"
-                    style={{ color: colorTheme }}
+                    style={{ color: "var(--theme-primary)" }}
                   >
                     <ChevronLeft size={24} />
                   </button>
                   <button
                     onClick={goToNext}
                     className="absolute right-2 top-1/2 -translate-y-1/2 bg-white bg-opacity-90 hover:bg-opacity-100 rounded-full p-2 shadow-lg transition-all duration-200 z-10"
-                    style={{ color: colorTheme }}
+                    style={{ color: "var(--theme-primary)" }}
                   >
                     <ChevronRight size={24} />
                   </button>
@@ -139,7 +137,9 @@ export const ContentSliderSection = ({
                     }`}
                     style={{
                       backgroundColor:
-                        index === currentIndex ? colorTheme : undefined,
+                        index === currentIndex
+                          ? "var(--theme-primary)"
+                          : undefined,
                     }}
                   />
                 ))}

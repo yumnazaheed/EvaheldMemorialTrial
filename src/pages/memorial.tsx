@@ -26,6 +26,7 @@ import { TimelineSection } from "@/components/TimelineSection";
 import { FamilyTreeSection } from "../components/FamilyTreeSection";
 import { ContentSliderSection } from "@/components/ContentSliderSection";
 import { TributesSection } from "@/components/TributesSection";
+import { ThemeProvider } from "../contexts/ThemeContext";
 
 const MemorialPage = () => {
   const { memorial } = useLoaderData<typeof loadMemorial>() as {
@@ -59,7 +60,6 @@ const MemorialPage = () => {
               title={s.title}
               subheading={s.subheading}
               bodyText={s.bodyText}
-              colorTheme={memorial.colorTheme}
             />
           );
         }
@@ -72,7 +72,6 @@ const MemorialPage = () => {
               title={s.title}
               subheading={s.subheading}
               photos={s.photos}
-              colorTheme={memorial.colorTheme}
             />
           );
         }
@@ -85,7 +84,6 @@ const MemorialPage = () => {
               title={s.title}
               subheading={s.subheading}
               events={s.events}
-              colorTheme={memorial.colorTheme}
             />
           );
         }
@@ -98,7 +96,6 @@ const MemorialPage = () => {
               title={s.title}
               subheading={s.subheading}
               members={s.members}
-              colorTheme={memorial.colorTheme}
             />
           );
         }
@@ -111,7 +108,6 @@ const MemorialPage = () => {
               title={s.title}
               subheading={s.subheading}
               content={s.content}
-              colorTheme={memorial.colorTheme}
             />
           );
         }
@@ -125,7 +121,6 @@ const MemorialPage = () => {
               subheading={s.subheading}
               category={s.category}
               tributes={s.tributes}
-              colorTheme={memorial.colorTheme}
               memorial={memorial}
             />
           );
@@ -136,104 +131,100 @@ const MemorialPage = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <FadeInOnScroll skipAnimation={hasBeenVisited}>
-        <ProfileAndBackgroundSection
-          key="profile-background"
-          backgroundPhoto={memorial.backgroundPhoto}
-          profilePhoto={memorial.profilePhoto}
-          colorTheme={memorial.colorTheme}
+    <ThemeProvider themeId={memorial.themeId}>
+      <div className="min-h-screen">
+        <FadeInOnScroll skipAnimation={hasBeenVisited}>
+          <ProfileAndBackgroundSection
+            key="profile-background"
+            backgroundPhoto={memorial.backgroundPhoto}
+            profilePhoto={memorial.profilePhoto}
+          />
+        </FadeInOnScroll>
+
+        <FadeInOnScroll delay={0.2} skipAnimation={hasBeenVisited}>
+          <div
+            key="header-section"
+            className="max-w-md mx-auto md:max-w-2xl lg:max-w-4xl px-4 mt-12"
+          >
+            <div className="text-center">
+              <FadeInOnScroll delay={0.3} skipAnimation={hasBeenVisited}>
+                <MemorialHeaderSection
+                  memorialHeader={memorial.memorialHeader}
+                />
+              </FadeInOnScroll>
+              <FadeInOnScroll delay={0.4} skipAnimation={hasBeenVisited}>
+                <FullNameSection
+                  fullName={memorial.fullName}
+                  fullName2={memorial.fullName2}
+                />
+              </FadeInOnScroll>
+              <FadeInOnScroll delay={0.5} skipAnimation={hasBeenVisited}>
+                <DatesSection
+                  dob={memorial.dob}
+                  dod={memorial.dod}
+                  dob2={memorial.dob2}
+                  dod2={memorial.dod2}
+                />
+              </FadeInOnScroll>
+              <FadeInOnScroll delay={0.6} skipAnimation={hasBeenVisited}>
+                <QuoteSection quote={memorial.quote} />
+              </FadeInOnScroll>
+            </div>
+            <FadeInOnScroll delay={0.7} skipAnimation={hasBeenVisited}>
+              <LocationSection
+                birthLocation={memorial.birthLocation}
+                burialLocation={memorial.burialLocation}
+                deathLocation={memorial.deathLocation}
+                birthLocation2={memorial.birthLocation2}
+                burialLocation2={memorial.burialLocation2}
+                deathLocation2={memorial.deathLocation2}
+              />
+            </FadeInOnScroll>
+          </div>
+        </FadeInOnScroll>
+
+        {allSections
+          .filter((section) => section !== null)
+          .map((section, index) => {
+            const hasBackground = index % 2 === 0;
+            return (
+              <FadeInOnScroll
+                key={`alternating-${index}`}
+                delay={0}
+                skipAnimation={hasBeenVisited}
+              >
+                <AlternatingSection hasBackground={hasBackground}>
+                  {section}
+                </AlternatingSection>
+              </FadeInOnScroll>
+            );
+          })}
+
+        <FloatingActionButtons
+          showCondolences={memorial.actionButtons?.sendCondolences}
+          showTribute={memorial.actionButtons?.addTribute}
         />
-      </FadeInOnScroll>
 
-      <FadeInOnScroll delay={0.2} skipAnimation={hasBeenVisited}>
-        <div
-          key="header-section"
-          className="max-w-md mx-auto md:max-w-2xl lg:max-w-4xl px-4 mt-12"
-        >
-          <div className="text-center">
-            <FadeInOnScroll delay={0.3} skipAnimation={hasBeenVisited}>
-              <MemorialHeaderSection memorialHeader={memorial.memorialHeader} />
-            </FadeInOnScroll>
-            <FadeInOnScroll delay={0.4} skipAnimation={hasBeenVisited}>
-              <FullNameSection
-                fullName={memorial.fullName}
-                fullName2={memorial.fullName2}
-                colorTheme={memorial.colorTheme}
-              />
-            </FadeInOnScroll>
-            <FadeInOnScroll delay={0.5} skipAnimation={hasBeenVisited}>
-              <DatesSection
-                dob={memorial.dob}
-                dod={memorial.dod}
-                dob2={memorial.dob2}
-                dod2={memorial.dod2}
-              />
-            </FadeInOnScroll>
-            <FadeInOnScroll delay={0.6} skipAnimation={hasBeenVisited}>
-              <QuoteSection quote={memorial.quote} />
-            </FadeInOnScroll>
+        {/* Footer */}
+        <footer className=" py-8 ">
+          <div className="max-w-md mx-auto md:max-w-2xl lg:max-w-4xl px-4">
+            <div className="text-center text-gray-600 text-sm">
+              <p className="flex items-center justify-center gap-1">
+                © Evaheld Memorials, made with{" "}
+                <svg
+                  className={`w-4 h-4`}
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>{" "}
+                by Evaheld
+              </p>
+            </div>
           </div>
-          <FadeInOnScroll delay={0.7} skipAnimation={hasBeenVisited}>
-            <LocationSection
-              birthLocation={memorial.birthLocation}
-              burialLocation={memorial.burialLocation}
-              deathLocation={memorial.deathLocation}
-              birthLocation2={memorial.birthLocation2}
-              burialLocation2={memorial.burialLocation2}
-              deathLocation2={memorial.deathLocation2}
-              colorTheme={memorial.colorTheme}
-            />
-          </FadeInOnScroll>
-        </div>
-      </FadeInOnScroll>
-
-      {allSections
-        .filter((section) => section !== null)
-        .map((section, index) => {
-          const hasBackground = index % 2 === 0;
-          return (
-            <FadeInOnScroll
-              key={`alternating-${index}`}
-              delay={0}
-              skipAnimation={hasBeenVisited}
-            >
-              <AlternatingSection
-                colorTheme={memorial.colorTheme}
-                hasBackground={hasBackground}
-              >
-                {section}
-              </AlternatingSection>
-            </FadeInOnScroll>
-          );
-        })}
-
-      <FloatingActionButtons
-        colorTheme={memorial.colorTheme}
-        showCondolences={memorial.actionButtons?.sendCondolences}
-        showTribute={memorial.actionButtons?.addTribute}
-      />
-
-      {/* Footer */}
-      <footer className=" py-8 ">
-        <div className="max-w-md mx-auto md:max-w-2xl lg:max-w-4xl px-4">
-          <div className="text-center text-gray-600 text-sm">
-            <p className="flex items-center justify-center gap-1">
-              © Evaheld Memorials, made with{" "}
-              <svg
-                className={`w-4 h-4`}
-                fill="currentColor"
-                viewBox="0 0 24 24"
-                style={{ color: memorial.colorTheme }}
-              >
-                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-              </svg>{" "}
-              by Evaheld
-            </p>
-          </div>
-        </div>
-      </footer>
-    </div>
+        </footer>
+      </div>
+    </ThemeProvider>
   );
 };
 

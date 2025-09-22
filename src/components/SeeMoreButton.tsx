@@ -1,18 +1,18 @@
 import { useEffect, useState, useRef } from "react";
+import { useTheme } from "../contexts/ThemeContext";
 
 interface SeeMoreButtonProps {
   text?: string;
   expanded?: boolean;
   onToggle?: () => void;
-  colorTheme: string;
 }
 
 export const SeeMoreButton = ({
   text,
   expanded,
   onToggle,
-  colorTheme,
 }: SeeMoreButtonProps) => {
+  const { theme } = useTheme();
   const [savedScrollY, setSavedScrollY] = useState<number | null>(null);
   const [shouldScrollToButton, setShouldScrollToButton] = useState(false);
   const buttonRef = useRef<HTMLDivElement>(null);
@@ -57,12 +57,18 @@ export const SeeMoreButton = ({
   return (
     <div ref={buttonRef} className="mt-5 flex justify-center">
       <button
-        className="inline-flex items-center gap-1 cursor-pointer rounded-full px-4 py-2 text-xs md:text-sm font-semibold transition-colors"
+        className={`inline-flex items-center gap-1 cursor-pointer px-4 py-2 text-xs md:text-sm font-semibold transition-colors border ${
+          theme.components.buttonStyle === "pill"
+            ? "rounded-full"
+            : theme.components.buttonStyle === "rounded"
+            ? "rounded-lg"
+            : "rounded-none"
+        }`}
         style={{
-          color: colorTheme,
-          backgroundColor: `${colorTheme}20`,
-          borderColor: `${colorTheme}40`,
-          borderWidth: 1,
+          color: theme.colors.primary,
+          backgroundColor: `${theme.colors.primary}20`,
+          borderColor: `${theme.colors.primary}40`,
+          fontFamily: theme.typography.bodyFont,
         }}
         onClick={handleClick}
         type="button"

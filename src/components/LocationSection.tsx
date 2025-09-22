@@ -1,16 +1,10 @@
 interface LocationItemProps {
   title: string;
   location: string;
-  colorTheme?: string;
   showBorder?: boolean;
 }
 
-const LocationItem = ({
-  title,
-  location,
-  colorTheme,
-  showBorder,
-}: LocationItemProps) => (
+const LocationItem = ({ title, location, showBorder }: LocationItemProps) => (
   <div
     className={`flex flex-col items-center ${
       showBorder ? "border-r border-gray-200" : ""
@@ -18,7 +12,7 @@ const LocationItem = ({
   >
     <h3
       className="font-semibold text-xs md:text-base mb-2 whitespace-nowrap text-center"
-      style={{ color: colorTheme }}
+      style={{ color: "var(--theme-primary)" }}
     >
       {title}
     </h3>
@@ -33,7 +27,6 @@ interface LocationSectionProps {
   birthLocation2?: string;
   burialLocation2?: string;
   deathLocation2?: string;
-  colorTheme?: string;
 }
 
 export const LocationSection = ({
@@ -43,7 +36,6 @@ export const LocationSection = ({
   birthLocation2,
   burialLocation2,
   deathLocation2,
-  colorTheme,
 }: LocationSectionProps) => {
   // Helper function to determine if locations should be combined
   const getCombinedLocation = (loc1?: string, loc2?: string) => {
@@ -98,7 +90,6 @@ export const LocationSection = ({
           <LocationItem
             title="Birth Location"
             location={combinedBirthLocation}
-            colorTheme={colorTheme}
             showBorder={!!(combinedBurialLocation || combinedDeathLocation)}
           />
         )}
@@ -108,7 +99,6 @@ export const LocationSection = ({
           <LocationItem
             title="Burial Location"
             location={combinedBurialLocation}
-            colorTheme={colorTheme}
             showBorder={!!combinedDeathLocation}
           />
         )}
@@ -118,7 +108,6 @@ export const LocationSection = ({
           <LocationItem
             title="Death Location"
             location={combinedDeathLocation}
-            colorTheme={colorTheme}
             showBorder={false}
           />
         )}
