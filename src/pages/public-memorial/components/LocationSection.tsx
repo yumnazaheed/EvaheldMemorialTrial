@@ -1,24 +1,38 @@
+import { useTheme } from "../../../contexts/ThemeContext";
+
 interface LocationItemProps {
   title: string;
   location: string;
   showBorder?: boolean;
 }
 
-const LocationItem = ({ title, location, showBorder }: LocationItemProps) => (
-  <div
-    className={`flex flex-col items-center ${
-      showBorder ? "border-r border-gray-200" : ""
-    } px-4`}
-  >
-    <h3
-      className="font-semibold text-xs md:text-base mb-2 whitespace-nowrap text-center"
-      style={{ color: "var(--theme-primary)" }}
+const LocationItem = ({ title, location, showBorder }: LocationItemProps) => {
+  const { theme } = useTheme();
+
+  return (
+    <div
+      className={`flex flex-col items-center ${
+        showBorder ? "border-r" : ""
+      } px-4`}
+      style={{
+        borderColor: showBorder ? theme.colors.accent : "transparent",
+      }}
     >
-      {title}
-    </h3>
-    <p className="text-gray-700 text-xs md:text-base text-center">{location}</p>
-  </div>
-);
+      <h3
+        className="font-semibold text-xs md:text-base mb-2 whitespace-nowrap text-center"
+        style={{ color: theme.colors.primary }}
+      >
+        {title}
+      </h3>
+      <p
+        className="text-xs md:text-base text-center"
+        style={{ color: theme.colors.text }}
+      >
+        {location}
+      </p>
+    </div>
+  );
+};
 
 interface LocationSectionProps {
   birthLocation?: string;

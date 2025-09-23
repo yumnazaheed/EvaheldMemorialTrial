@@ -2,6 +2,10 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { ContentItem } from "@/lib/types";
+import { useTheme } from "../../../contexts/ThemeContext";
+import { ThemeSection } from "../../../components/shared/ThemeSection";
+import { ThemeCard } from "../../../components/shared/ThemeCard";
+import { ThemeHeading } from "../../../components/shared/ThemeHeading";
 
 interface ContentSliderSectionProps {
   title?: string;
@@ -14,6 +18,7 @@ export const ContentSliderSection = ({
   subheading,
   content,
 }: ContentSliderSectionProps) => {
+  const { theme } = useTheme();
   const [currentIndex, setCurrentIndex] = useState(0);
 
   if (!title && !subheading && !content) return null;
@@ -58,25 +63,25 @@ export const ContentSliderSection = ({
   };
 
   return (
-    <section className="relative">
-      <div className="px-4 py-14">
-        <div className="text-center">
-          {title && (
-            <h2
-              className="text-2xl md:text-3xl mb-2"
-              style={{ color: "var(--theme-primary)" }}
-            >
-              {title}
-            </h2>
-          )}
-          {subheading && (
-            <p className="text-xs md:text-sm text-gray-600 mb-2">
-              {subheading}
-            </p>
-          )}
-        </div>
+    <ThemeSection>
+      <div className="text-center">
+        {title && (
+          <ThemeHeading level={2} className="mb-2">
+            {title}
+          </ThemeHeading>
+        )}
+        {subheading && (
+          <p
+            className="text-xs md:text-sm mb-2"
+            style={{ color: theme.colors.muted }}
+          >
+            {subheading}
+          </p>
+        )}
+      </div>
 
-        <div className="bg-white mt-4 mb-2 shadow-sm rounded-2xl p-5 md:p-8 mx-auto max-w-2xl border border-gray-100">
+      <div className="mt-4 mb-2 mx-auto max-w-2xl">
+        <ThemeCard variant="full">
           <div className="relative">
             {/* Main content area */}
             <div className="relative overflow-hidden rounded-xl">
@@ -99,14 +104,14 @@ export const ContentSliderSection = ({
                   <button
                     onClick={goToPrevious}
                     className="absolute left-2 top-1/2 -translate-y-1/2 bg-white bg-opacity-90 hover:bg-opacity-100 rounded-full p-2 shadow-lg transition-all duration-200 z-10"
-                    style={{ color: "var(--theme-primary)" }}
+                    style={{ color: theme.colors.primary }}
                   >
                     <ChevronLeft size={24} />
                   </button>
                   <button
                     onClick={goToNext}
                     className="absolute right-2 top-1/2 -translate-y-1/2 bg-white bg-opacity-90 hover:bg-opacity-100 rounded-full p-2 shadow-lg transition-all duration-200 z-10"
-                    style={{ color: "var(--theme-primary)" }}
+                    style={{ color: theme.colors.primary }}
                   >
                     <ChevronRight size={24} />
                   </button>
@@ -117,7 +122,10 @@ export const ContentSliderSection = ({
             {/* Caption */}
             {content[currentIndex].caption && (
               <div className="mt-4">
-                <p className="text-sm md:text-base text-gray-700 text-center leading-6">
+                <p
+                  className="text-sm md:text-base text-center leading-6"
+                  style={{ color: theme.colors.text }}
+                >
                   {content[currentIndex].caption}
                 </p>
               </div>
@@ -138,7 +146,7 @@ export const ContentSliderSection = ({
                     style={{
                       backgroundColor:
                         index === currentIndex
-                          ? "var(--theme-primary)"
+                          ? theme.colors.primary
                           : undefined,
                     }}
                   />
@@ -149,14 +157,14 @@ export const ContentSliderSection = ({
             {/* Counter - only show if multiple items */}
             {hasMultipleItems && (
               <div className="text-center mt-2">
-                <span className="text-xs text-gray-500">
+                <span className="text-xs" style={{ color: theme.colors.muted }}>
                   {currentIndex + 1} of {content.length}
                 </span>
               </div>
             )}
           </div>
-        </div>
+        </ThemeCard>
       </div>
-    </section>
+    </ThemeSection>
   );
 };

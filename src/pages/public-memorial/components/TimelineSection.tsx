@@ -2,6 +2,9 @@ import { useState, useRef, useEffect } from "react";
 import type { TimelineEvent } from "../../../lib/types";
 import { SeeMoreButton } from "./SeeMoreButton";
 import { useTheme } from "../../../contexts/ThemeContext";
+import { ThemeSection } from "../../../components/shared/ThemeSection";
+import { ThemeCard } from "../../../components/shared/ThemeCard";
+import { ThemeHeading } from "../../../components/shared/ThemeHeading";
 
 interface TimelineSectionProps {
   title?: string;
@@ -121,119 +124,117 @@ export const TimelineSection = ({
   }, [events, displayedDecades, eventsByDecade, eventsWithDecades]);
 
   return (
-    <section className="relative">
-      <div className="px-4 py-14">
-        <div className="text-center ">
-          {title && (
-            <h2
-              className="text-2xl md:text-3xl mb-2"
-              style={{
-                color: theme.colors.primary,
-                fontFamily: theme.typography.headingFont,
-                fontWeight: theme.typography.headingWeight,
-              }}
-            >
-              {title}
-            </h2>
-          )}
-          {subheading && (
-            <p className="text-xs md:text-sm text-gray-600 mb-2">
-              {subheading}
-            </p>
-          )}
-          <div className="mx-auto max-w-xl pt-2" ref={timelineRef}>
-            <div className="flex flex-row">
-              <div className="relative">
-                {/* Vertical line segments for each decade */}
-                {displayedDecades.map((decade) => {
-                  const position = decadePositions[decade];
-                  if (!position) return null;
+    <ThemeSection>
+      <div className="text-center">
+        {title && (
+          <ThemeHeading level={2} className="mb-2">
+            {title}
+          </ThemeHeading>
+        )}
+        {subheading && (
+          <p
+            className="text-xs md:text-sm mb-2"
+            style={{ color: theme.colors.muted }}
+          >
+            {subheading}
+          </p>
+        )}
+        <div className="mx-auto max-w-xl pt-2" ref={timelineRef}>
+          <div className="flex flex-row">
+            <div className="relative">
+              {/* Vertical line segments for each decade */}
+              {displayedDecades.map((decade) => {
+                const position = decadePositions[decade];
+                if (!position) return null;
 
-                  // Get the first event of this decade to show its year
-                  const firstEventInDecade = eventsByDecade[decade][0];
-                  const firstYearInDecade = getYearFromDate(
-                    firstEventInDecade.date
-                  );
+                // Get the first event of this decade to show its year
+                const firstEventInDecade = eventsByDecade[decade][0];
+                const firstYearInDecade = getYearFromDate(
+                  firstEventInDecade.date
+                );
 
-                  return (
-                    <div key={decade}>
-                      {/* Decade label at the start */}
-                      <div
-                        className="absolute left-4 w-10 h-10 text-xs text-white font-medium rounded-full z-10 flex items-center justify-center transform -translate-x-1/2"
-                        style={{
-                          backgroundColor: theme.colors.primary,
-                          top: `${position.start - 20}px`, // Above the first card
-                        }}
-                      >
-                        {firstYearInDecade}
-                      </div>
-                      {/* Vertical line segment for this decade */}
-                      <div
-                        className="absolute left-4 w-0.5 z-0"
-                        style={{
-                          backgroundColor: theme.colors.primary,
-                          top: `${position.start + 20}px`, // Start at horizontal line level
-                          height: `${position.end - (position.start + 28)}px`,
-                        }}
-                      ></div>
-                    </div>
-                  );
-                })}
-                <div className="w-12"></div>
-              </div>
-              <div className="flex flex-col relative z-10 pt-10">
-                {eventsWithDecades.map((event, idx) => (
-                  <div
-                    key={idx}
-                    className={`relative ${
-                      event.isLastInDecade ? "mb-12" : "mb-6"
-                    }`}
-                    ref={(el) => {
-                      eventRefs.current[idx] = el;
-                    }}
-                  >
-                    {/* Horizontal connecting line */}
+                return (
+                  <div key={decade}>
+                    {/* Decade label at the start */}
                     <div
-                      className="absolute left-0 top-1/2 w-8 h-0.5 -translate-y-1/2 -translate-x-8 z-20"
-                      style={{ backgroundColor: theme.colors.primary }}
-                    ></div>
-                    <div className="flex flex-col bg-white rounded-xl shadow border border-gray-100 overflow-hidden break-inside-avoid relative">
-                      {event.photo && (
-                        <img
-                          src={event.photo}
-                          alt={event.caption}
-                          className="w-full h-auto object-cover block"
-                          style={{ maxWidth: "100%", height: "auto" }}
-                        />
-                      )}
-                      <div
-                        className={`p-4 ${!event.photo ? "rounded-t-xl" : ""}`}
-                      >
-                        <p className="text-xs text-gray-700">{event.caption}</p>
-                      </div>
-                    </div>
-                    <div
-                      className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-11 z-20 text-xs"
-                      style={{ color: theme.colors.primary }}
+                      className="absolute left-4 w-10 h-10 text-xs text-white font-medium rounded-full z-10 flex items-center justify-center transform -translate-x-1/2"
+                      style={{
+                        backgroundColor: theme.colors.primary,
+                        top: `${position.start - 20}px`, // Above the first card
+                      }}
                     >
-                      {getYearFromDate(event.date)}
+                      {firstYearInDecade}
                     </div>
+                    {/* Vertical line segment for this decade */}
+                    <div
+                      className="absolute left-4 w-0.5 z-0"
+                      style={{
+                        backgroundColor: theme.colors.primary,
+                        top: `${position.start + 20}px`, // Start at horizontal line level
+                        height: `${position.end - (position.start + 28)}px`,
+                      }}
+                    ></div>
                   </div>
-                ))}
-              </div>
-              <div className="relative">
-                <div className="w-12"></div>
-              </div>
+                );
+              })}
+              <div className="w-12"></div>
+            </div>
+            <div className="flex flex-col relative z-10 pt-10">
+              {eventsWithDecades.map((event, idx) => (
+                <div
+                  key={idx}
+                  className={`relative ${
+                    event.isLastInDecade ? "mb-12" : "mb-6"
+                  }`}
+                  ref={(el) => {
+                    eventRefs.current[idx] = el;
+                  }}
+                >
+                  {/* Horizontal connecting line */}
+                  <div
+                    className="absolute left-0 top-1/2 w-8 h-0.5 -translate-y-1/2 -translate-x-8 z-20"
+                    style={{ backgroundColor: theme.colors.primary }}
+                  ></div>
+                  <ThemeCard
+                    className="break-inside-avoid relative overflow-hidden"
+                    variant="compact"
+                  >
+                    {event.photo && (
+                      <img
+                        src={event.photo}
+                        alt={event.caption}
+                        className="w-full h-auto object-cover block mb-2"
+                        style={{
+                          maxWidth: "calc(100% + 2rem)",
+                          height: "auto",
+                        }}
+                      />
+                    )}
+                    <p className="text-xs" style={{ color: theme.colors.text }}>
+                      {event.caption}
+                    </p>
+                  </ThemeCard>
+                  <div
+                    className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-11 z-20 text-xs"
+                    style={{ color: theme.colors.primary }}
+                  >
+                    {getYearFromDate(event.date)}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="relative">
+              <div className="w-12"></div>
             </div>
           </div>
-          {needsExpansion && (
-            <SeeMoreButton
-              expanded={expanded}
-              onToggle={() => setExpanded((v) => !v)}
-            />
-          )}
         </div>
+        {needsExpansion && (
+          <SeeMoreButton
+            expanded={expanded}
+            onToggle={() => setExpanded((v) => !v)}
+          />
+        )}
       </div>
-    </section>
+    </ThemeSection>
   );
 };

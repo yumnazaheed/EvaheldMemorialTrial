@@ -5,7 +5,7 @@ export interface MemorialTheme {
   name: string;
   category: "classic" | "modern" | "elegant" | "nature" | "artistic";
 
-  // Colors
+  // Colors - Enhanced for dark mode support
   colors: {
     primary: string;
     secondary: string;
@@ -14,6 +14,11 @@ export interface MemorialTheme {
     text: string;
     muted: string;
     cardBackground: string;
+    // Dark mode colors
+    darkBackground?: string;
+    darkText?: string;
+    darkMuted?: string;
+    darkCardBackground?: string;
   };
 
   // Typography
@@ -37,6 +42,9 @@ export interface MemorialTheme {
     backgroundPattern?: string;
     decorativeElements: boolean;
     shadowStyle: "none" | "soft" | "dramatic";
+    // Enhanced visual properties
+    borderWidth: "none" | "thin" | "medium" | "thick";
+    glowEffect: boolean;
   };
 
   // Component-specific styling
@@ -44,6 +52,13 @@ export interface MemorialTheme {
     profilePhotoShape: "circle" | "square" | "rounded-square";
     buttonStyle: "rounded" | "pill" | "square";
     timelineStyle: "vertical" | "alternating" | "horizontal";
+  };
+
+  // Section-specific overrides
+  sections?: {
+    alternatingBackground?: string;
+    sectionPadding?: string;
+    cardSpacing?: string;
   };
 }
 
@@ -78,6 +93,8 @@ export const memorialThemes: MemorialTheme[] = [
       cardStyle: "elevated",
       decorativeElements: true,
       shadowStyle: "soft",
+      borderWidth: "thin",
+      glowEffect: false,
     },
     components: {
       profilePhotoShape: "circle",
@@ -113,6 +130,8 @@ export const memorialThemes: MemorialTheme[] = [
       cardStyle: "bordered",
       decorativeElements: true,
       shadowStyle: "soft",
+      borderWidth: "medium",
+      glowEffect: false,
     },
     components: {
       profilePhotoShape: "circle",
@@ -148,6 +167,8 @@ export const memorialThemes: MemorialTheme[] = [
       cardStyle: "bordered",
       decorativeElements: true,
       shadowStyle: "none",
+      borderWidth: "medium",
+      glowEffect: false,
     },
     components: {
       profilePhotoShape: "rounded-square",
@@ -183,6 +204,8 @@ export const memorialThemes: MemorialTheme[] = [
       cardStyle: "elevated",
       decorativeElements: true,
       shadowStyle: "soft",
+      borderWidth: "thin",
+      glowEffect: false,
     },
     components: {
       profilePhotoShape: "circle",
@@ -218,6 +241,8 @@ export const memorialThemes: MemorialTheme[] = [
       cardStyle: "flat",
       decorativeElements: true,
       shadowStyle: "none",
+      borderWidth: "none",
+      glowEffect: false,
     },
     components: {
       profilePhotoShape: "square",
@@ -253,6 +278,8 @@ export const memorialThemes: MemorialTheme[] = [
       cardStyle: "elevated",
       decorativeElements: true,
       shadowStyle: "dramatic",
+      borderWidth: "thin",
+      glowEffect: false,
     },
     components: {
       profilePhotoShape: "circle",
@@ -288,6 +315,8 @@ export const memorialThemes: MemorialTheme[] = [
       cardStyle: "bordered",
       decorativeElements: false,
       shadowStyle: "soft",
+      borderWidth: "thin",
+      glowEffect: false,
     },
     components: {
       profilePhotoShape: "circle",
@@ -323,6 +352,8 @@ export const memorialThemes: MemorialTheme[] = [
       cardStyle: "elevated",
       decorativeElements: true,
       shadowStyle: "soft",
+      borderWidth: "thin",
+      glowEffect: false,
     },
     components: {
       profilePhotoShape: "circle",
@@ -360,6 +391,8 @@ export const memorialThemes: MemorialTheme[] = [
       cardStyle: "flat",
       decorativeElements: false,
       shadowStyle: "none",
+      borderWidth: "none",
+      glowEffect: false,
     },
     components: {
       profilePhotoShape: "square",
@@ -379,6 +412,10 @@ export const memorialThemes: MemorialTheme[] = [
       text: "#F1F5F9",
       muted: "#64748B",
       cardBackground: "#1E293B",
+      darkBackground: "#0F172A",
+      darkText: "#F1F5F9",
+      darkMuted: "#94A3B8",
+      darkCardBackground: "#1E293B",
     },
     typography: {
       headingFont: "Space Grotesk",
@@ -395,11 +432,16 @@ export const memorialThemes: MemorialTheme[] = [
       cardStyle: "glass",
       decorativeElements: false,
       shadowStyle: "dramatic",
+      borderWidth: "thin",
+      glowEffect: false,
     },
     components: {
       profilePhotoShape: "rounded-square",
       buttonStyle: "pill",
       timelineStyle: "vertical",
+    },
+    sections: {
+      alternatingBackground: "rgba(30, 41, 59, 0.3)",
     },
   },
   {
@@ -430,11 +472,16 @@ export const memorialThemes: MemorialTheme[] = [
       cardStyle: "bordered",
       decorativeElements: true,
       shadowStyle: "dramatic",
+      borderWidth: "thick",
+      glowEffect: false,
     },
     components: {
       profilePhotoShape: "square",
       buttonStyle: "square",
       timelineStyle: "alternating",
+    },
+    sections: {
+      alternatingBackground: "color-mix(in srgb, #DC2626 8%, transparent)",
     },
   },
   {
@@ -465,6 +512,8 @@ export const memorialThemes: MemorialTheme[] = [
       cardStyle: "glass",
       decorativeElements: false,
       shadowStyle: "soft",
+      borderWidth: "thin",
+      glowEffect: false,
     },
     components: {
       profilePhotoShape: "rounded-square",
@@ -500,6 +549,8 @@ export const memorialThemes: MemorialTheme[] = [
       cardStyle: "elevated",
       decorativeElements: false,
       shadowStyle: "soft",
+      borderWidth: "thin",
+      glowEffect: false,
     },
     components: {
       profilePhotoShape: "circle",
@@ -535,6 +586,8 @@ export const memorialThemes: MemorialTheme[] = [
       cardStyle: "bordered",
       decorativeElements: true,
       shadowStyle: "dramatic",
+      borderWidth: "thick",
+      glowEffect: false,
     },
     components: {
       profilePhotoShape: "square",
@@ -570,6 +623,8 @@ export const memorialThemes: MemorialTheme[] = [
       cardStyle: "flat",
       decorativeElements: false,
       shadowStyle: "none",
+      borderWidth: "none",
+      glowEffect: false,
     },
     components: {
       profilePhotoShape: "rounded-square",
@@ -605,6 +660,8 @@ export const memorialThemes: MemorialTheme[] = [
       cardStyle: "glass",
       decorativeElements: false,
       shadowStyle: "soft",
+      borderWidth: "thin",
+      glowEffect: false,
     },
     components: {
       profilePhotoShape: "circle",
@@ -642,6 +699,8 @@ export const memorialThemes: MemorialTheme[] = [
       cardStyle: "elevated",
       decorativeElements: true,
       shadowStyle: "soft",
+      borderWidth: "thin",
+      glowEffect: false,
     },
     components: {
       profilePhotoShape: "circle",
@@ -677,6 +736,8 @@ export const memorialThemes: MemorialTheme[] = [
       cardStyle: "elevated",
       decorativeElements: true,
       shadowStyle: "soft",
+      borderWidth: "thin",
+      glowEffect: false,
     },
     components: {
       profilePhotoShape: "rounded-square",
@@ -712,6 +773,8 @@ export const memorialThemes: MemorialTheme[] = [
       cardStyle: "elevated",
       decorativeElements: true,
       shadowStyle: "soft",
+      borderWidth: "thin",
+      glowEffect: false,
     },
     components: {
       profilePhotoShape: "circle",
@@ -747,6 +810,8 @@ export const memorialThemes: MemorialTheme[] = [
       cardStyle: "elevated",
       decorativeElements: true,
       shadowStyle: "soft",
+      borderWidth: "thin",
+      glowEffect: false,
     },
     components: {
       profilePhotoShape: "circle",
@@ -782,6 +847,8 @@ export const memorialThemes: MemorialTheme[] = [
       cardStyle: "elevated",
       decorativeElements: true,
       shadowStyle: "soft",
+      borderWidth: "thin",
+      glowEffect: false,
     },
     components: {
       profilePhotoShape: "circle",
@@ -817,6 +884,8 @@ export const memorialThemes: MemorialTheme[] = [
       cardStyle: "elevated",
       decorativeElements: true,
       shadowStyle: "soft",
+      borderWidth: "thin",
+      glowEffect: false,
     },
     components: {
       profilePhotoShape: "circle",
@@ -852,6 +921,8 @@ export const memorialThemes: MemorialTheme[] = [
       cardStyle: "elevated",
       decorativeElements: true,
       shadowStyle: "soft",
+      borderWidth: "thin",
+      glowEffect: false,
     },
     components: {
       profilePhotoShape: "circle",
@@ -889,6 +960,8 @@ export const memorialThemes: MemorialTheme[] = [
       cardStyle: "glass",
       decorativeElements: true,
       shadowStyle: "soft",
+      borderWidth: "thin",
+      glowEffect: false,
     },
     components: {
       profilePhotoShape: "circle",
@@ -924,6 +997,8 @@ export const memorialThemes: MemorialTheme[] = [
       cardStyle: "bordered",
       decorativeElements: true,
       shadowStyle: "none",
+      borderWidth: "medium",
+      glowEffect: false,
     },
     components: {
       profilePhotoShape: "square",
@@ -959,6 +1034,8 @@ export const memorialThemes: MemorialTheme[] = [
       cardStyle: "bordered",
       decorativeElements: true,
       shadowStyle: "dramatic",
+      borderWidth: "thick",
+      glowEffect: false,
     },
     components: {
       profilePhotoShape: "square",
@@ -994,6 +1071,8 @@ export const memorialThemes: MemorialTheme[] = [
       cardStyle: "glass",
       decorativeElements: true,
       shadowStyle: "dramatic",
+      borderWidth: "thin",
+      glowEffect: true,
     },
     components: {
       profilePhotoShape: "circle",
@@ -1029,6 +1108,8 @@ export const memorialThemes: MemorialTheme[] = [
       cardStyle: "glass",
       decorativeElements: true,
       shadowStyle: "soft",
+      borderWidth: "thin",
+      glowEffect: false,
     },
     components: {
       profilePhotoShape: "circle",
@@ -1064,6 +1145,8 @@ export const memorialThemes: MemorialTheme[] = [
       cardStyle: "glass",
       decorativeElements: true,
       shadowStyle: "dramatic",
+      borderWidth: "thin",
+      glowEffect: true,
     },
     components: {
       profilePhotoShape: "rounded-square",
@@ -1099,6 +1182,8 @@ export const memorialThemes: MemorialTheme[] = [
       cardStyle: "elevated",
       decorativeElements: true,
       shadowStyle: "soft",
+      borderWidth: "thin",
+      glowEffect: false,
     },
     components: {
       profilePhotoShape: "circle",
@@ -1141,5 +1226,41 @@ export const generateThemeCSS = (theme: MemorialTheme): string => {
     --theme-body-font: ${theme.typography.bodyFont};
     --theme-heading-weight: ${theme.typography.headingWeight};
     --theme-body-weight: ${theme.typography.bodyWeight};
+    --theme-border-radius: ${
+      theme.layout.borderRadius === "none"
+        ? "0"
+        : theme.layout.borderRadius === "small"
+        ? "0.5rem"
+        : theme.layout.borderRadius === "medium"
+        ? "1rem"
+        : "1.5rem"
+    };
+    --theme-section-padding: ${
+      theme.layout.sectionSpacing === "compact"
+        ? "2rem 1rem"
+        : theme.layout.sectionSpacing === "spacious"
+        ? "4rem 1rem"
+        : "3rem 1rem"
+    };
+    --theme-border-width: ${
+      theme.visual.borderWidth === "none"
+        ? "0"
+        : theme.visual.borderWidth === "thin"
+        ? "1px"
+        : theme.visual.borderWidth === "medium"
+        ? "2px"
+        : "3px"
+    };
+    --theme-shadow: ${
+      theme.visual.shadowStyle === "none"
+        ? "none"
+        : theme.visual.shadowStyle === "soft"
+        ? "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)"
+        : "0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)"
+    };
+    --theme-alternating-bg: ${
+      theme.sections?.alternatingBackground ||
+      "color-mix(in srgb, var(--theme-primary) 8%, transparent)"
+    };
   `;
 };

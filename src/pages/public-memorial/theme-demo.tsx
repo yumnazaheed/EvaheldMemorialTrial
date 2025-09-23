@@ -55,68 +55,6 @@ const ThemeDemoPage: React.FC = () => {
               onThemeChange={setSelectedThemeId}
             />
           </div>
-
-          {/* Theme Information */}
-          <div className="p-6 flex-1 hidden lg:block">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">
-              Theme Features
-            </h3>
-            <div className="space-y-6 text-sm">
-              <div>
-                <h4 className="font-medium text-gray-800 mb-3">Categories</h4>
-                <ul className="text-gray-600 space-y-2">
-                  <li className="flex items-center">
-                    <div className="w-2 h-2 bg-blue-500 rounded-full mr-2"></div>
-                    Classic (8 themes)
-                  </li>
-                  <li className="flex items-center">
-                    <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
-                    Modern (8 themes)
-                  </li>
-                  <li className="flex items-center">
-                    <div className="w-2 h-2 bg-emerald-500 rounded-full mr-2"></div>
-                    Nature (7 themes)
-                  </li>
-                  <li className="flex items-center">
-                    <div className="w-2 h-2 bg-purple-500 rounded-full mr-2"></div>
-                    Artistic (7 themes)
-                  </li>
-                </ul>
-              </div>
-
-              <div>
-                <h4 className="font-medium text-gray-800 mb-3">
-                  Customization
-                </h4>
-                <ul className="text-gray-600 space-y-2">
-                  <li>• Unique color palettes</li>
-                  <li>• Custom typography</li>
-                  <li>• Layout variations</li>
-                  <li>• Visual effects</li>
-                </ul>
-              </div>
-
-              <div>
-                <h4 className="font-medium text-gray-800 mb-3">Components</h4>
-                <ul className="text-gray-600 space-y-2">
-                  <li>• Profile photo shapes</li>
-                  <li>• Button styles</li>
-                  <li>• Card designs</li>
-                  <li>• Shadow effects</li>
-                </ul>
-              </div>
-
-              <div>
-                <h4 className="font-medium text-gray-800 mb-3">Features</h4>
-                <ul className="text-gray-600 space-y-2">
-                  <li>• Mobile optimized</li>
-                  <li>• Tablet friendly</li>
-                  <li>• Desktop enhanced</li>
-                  <li>• Accessibility focused</li>
-                </ul>
-              </div>
-            </div>
-          </div>
         </div>
 
         {/* Right Side - Live Preview */}

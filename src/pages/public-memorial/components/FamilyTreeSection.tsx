@@ -2,6 +2,9 @@ import { useState, useRef, useEffect } from "react";
 import type { FamilyTreeMember } from "../../../lib/types";
 import { SeeMoreButton } from "./SeeMoreButton";
 import { useTheme } from "../../../contexts/ThemeContext";
+import { ThemeSection } from "../../../components/shared/ThemeSection";
+import { ThemeCard } from "../../../components/shared/ThemeCard";
+import { ThemeHeading } from "../../../components/shared/ThemeHeading";
 
 interface FamilyTreeSectionProps {
   title?: string;
@@ -204,170 +207,173 @@ export const FamilyTreeSection = ({
   const visibleContent = getVisibleContent();
 
   return (
-    <section className="relative">
-      <div className="px-4 py-14">
-        <div className="text-center">
-          {title && (
-            <h2
-              className="text-2xl md:text-3xl mb-2"
-              style={{
-                color: theme.colors.primary,
-                fontFamily: theme.typography.headingFont,
-                fontWeight: theme.typography.headingWeight,
-              }}
-            >
-              {title}
-            </h2>
-          )}
-          {subheading && (
-            <p className="text-xs md:text-sm text-gray-600 mb-2">
-              {subheading}
-            </p>
-          )}
-        </div>
-
-        <div ref={contentRef} className="mt-8 space-y-8">
-          {visibleContent.map((group) => (
-            <div key={group.category} className="mx-auto max-w-6xl">
-              <h3
-                className="text-lg md:text-xl font-medium mb-4 text-center"
-                style={{ color: theme.colors.primary }}
-              >
-                {group.displayName}
-              </h3>
-
-              {/* Mobile: Horizontal scrollable container */}
-              <div className="relative max-w-xl mx-auto md:hidden">
-                <div className="grid grid-flow-col auto-cols-[9rem] gap-4 overflow-x-auto pb-4 px-4 scrollbar-hide">
-                  {group.members.map((member, idx) => (
-                    <div key={`${group.category}-${idx}`} className="min-w-0">
-                      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 text-center hover:shadow-md transition-shadow h-full flex flex-col justify-between">
-                        {/* Top section - Profile photo */}
-                        <div className="flex-shrink-0">
-                          <img
-                            src={
-                              member.photo ||
-                              `https://picsum.photos/120/120?random=${
-                                idx + group.rank * 100
-                              }`
-                            }
-                            alt={member.name || "Family member"}
-                            className="w-16 h-16 rounded-full mx-auto object-cover border-2 border-gray-100 mb-3"
-                          />
-                        </div>
-
-                        {/* Middle section - Name and relationship */}
-                        <div className="flex-1 flex flex-col justify-center space-y-1">
-                          {/* Name */}
-                          {member.name && (
-                            <h4 className="text-sm font-medium text-gray-900 leading-tight">
-                              {member.name}
-                            </h4>
-                          )}
-
-                          {/* Relationship */}
-                          {member.relationship && (
-                            <p
-                              className="text-xs capitalize font-medium"
-                              style={{ color: theme.colors.primary }}
-                            >
-                              {member.relationship}
-                            </p>
-                          )}
-                        </div>
-
-                        {/* Bottom section - Date of birth */}
-                        <div className="flex-shrink-0">
-                          {member.dob && (
-                            <p className="text-xs text-gray-500 mt-2">
-                              {new Date(member.dob).toLocaleDateString(
-                                "en-US",
-                                {
-                                  year: "numeric",
-                                  month: "short",
-                                  day: "numeric",
-                                }
-                              )}
-                            </p>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Desktop: Grid layout with 3 cards per row */}
-              <div className="hidden md:block relative max-w-2xl mx-auto">
-                <div className="flex flex-wrap justify-center gap-6 px-4">
-                  {group.members.map((member, idx) => (
-                    <div key={`${group.category}-${idx}`} className="w-40">
-                      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 text-center hover:shadow-md transition-shadow h-full flex flex-col justify-between">
-                        {/* Top section - Profile photo */}
-                        <div className="flex-shrink-0">
-                          <img
-                            src={
-                              member.photo ||
-                              `https://picsum.photos/120/120?random=${
-                                idx + group.rank * 100
-                              }`
-                            }
-                            alt={member.name || "Family member"}
-                            className="w-20 h-20 rounded-full mx-auto object-cover border-2 border-gray-100 mb-3"
-                          />
-                        </div>
-
-                        {/* Middle section - Name and relationship */}
-                        <div className="flex-1 flex flex-col justify-center space-y-1">
-                          {/* Name */}
-                          {member.name && (
-                            <h4 className="text-base font-medium text-gray-900 leading-tight">
-                              {member.name}
-                            </h4>
-                          )}
-
-                          {/* Relationship */}
-                          {member.relationship && (
-                            <p
-                              className="text-sm capitalize font-medium"
-                              style={{ color: theme.colors.primary }}
-                            >
-                              {member.relationship}
-                            </p>
-                          )}
-                        </div>
-
-                        {/* Bottom section - Date of birth */}
-                        <div className="flex-shrink-0">
-                          {member.dob && (
-                            <p className="text-xs text-gray-500 mt-2">
-                              {new Date(member.dob).toLocaleDateString(
-                                "en-US",
-                                {
-                                  year: "numeric",
-                                  month: "short",
-                                  day: "numeric",
-                                }
-                              )}
-                            </p>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {needsExpansion && (
-          <SeeMoreButton
-            expanded={expanded}
-            onToggle={() => setExpanded((v) => !v)}
-          />
+    <ThemeSection>
+      <div className="text-center">
+        {title && (
+          <ThemeHeading level={2} className="mb-2">
+            {title}
+          </ThemeHeading>
+        )}
+        {subheading && (
+          <p
+            className="text-xs md:text-sm mb-2"
+            style={{ color: theme.colors.muted }}
+          >
+            {subheading}
+          </p>
         )}
       </div>
-    </section>
+
+      <div ref={contentRef} className="mt-8 space-y-8">
+        {visibleContent.map((group) => (
+          <div key={group.category} className="mx-auto max-w-6xl">
+            <ThemeHeading level={3} className="mb-4 text-center">
+              {group.displayName}
+            </ThemeHeading>
+
+            {/* Mobile: Horizontal scrollable container */}
+            <div className="relative max-w-xl mx-auto md:hidden">
+              <div className="grid grid-flow-col auto-cols-[9rem] gap-4 overflow-x-auto pb-4 px-4 scrollbar-hide">
+                {group.members.map((member, idx) => (
+                  <div key={`${group.category}-${idx}`} className="min-w-0">
+                    <ThemeCard
+                      className="text-center h-full flex flex-col justify-between"
+                      variant="compact"
+                    >
+                      {/* Top section - Profile photo */}
+                      <div className="flex-shrink-0">
+                        <img
+                          src={
+                            member.photo ||
+                            `https://picsum.photos/120/120?random=${
+                              idx + group.rank * 100
+                            }`
+                          }
+                          alt={member.name || "Family member"}
+                          className="w-16 h-16 rounded-full mx-auto object-cover border-2 border-gray-100 mb-3"
+                        />
+                      </div>
+
+                      {/* Middle section - Name and relationship */}
+                      <div className="flex-1 flex flex-col justify-center space-y-1">
+                        {/* Name */}
+                        {member.name && (
+                          <h4
+                            className="text-sm font-medium leading-tight"
+                            style={{ color: theme.colors.text }}
+                          >
+                            {member.name}
+                          </h4>
+                        )}
+
+                        {/* Relationship */}
+                        {member.relationship && (
+                          <p
+                            className="text-xs capitalize font-medium"
+                            style={{ color: theme.colors.primary }}
+                          >
+                            {member.relationship}
+                          </p>
+                        )}
+                      </div>
+
+                      {/* Bottom section - Date of birth */}
+                      <div className="flex-shrink-0">
+                        {member.dob && (
+                          <p
+                            className="text-xs mt-2"
+                            style={{ color: theme.colors.muted }}
+                          >
+                            {new Date(member.dob).toLocaleDateString("en-US", {
+                              year: "numeric",
+                              month: "short",
+                              day: "numeric",
+                            })}
+                          </p>
+                        )}
+                      </div>
+                    </ThemeCard>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Desktop: Grid layout with 3 cards per row */}
+            <div className="hidden md:block relative max-w-2xl mx-auto">
+              <div className="flex flex-wrap justify-center gap-6 px-4">
+                {group.members.map((member, idx) => (
+                  <div key={`${group.category}-${idx}`} className="w-40">
+                    <ThemeCard
+                      className="text-center h-full flex flex-col justify-between"
+                      variant="compact"
+                    >
+                      {/* Top section - Profile photo */}
+                      <div className="flex-shrink-0">
+                        <img
+                          src={
+                            member.photo ||
+                            `https://picsum.photos/120/120?random=${
+                              idx + group.rank * 100
+                            }`
+                          }
+                          alt={member.name || "Family member"}
+                          className="w-20 h-20 rounded-full mx-auto object-cover border-2 border-gray-100 mb-3"
+                        />
+                      </div>
+
+                      {/* Middle section - Name and relationship */}
+                      <div className="flex-1 flex flex-col justify-center space-y-1">
+                        {/* Name */}
+                        {member.name && (
+                          <h4
+                            className="text-base font-medium leading-tight"
+                            style={{ color: theme.colors.text }}
+                          >
+                            {member.name}
+                          </h4>
+                        )}
+
+                        {/* Relationship */}
+                        {member.relationship && (
+                          <p
+                            className="text-sm capitalize font-medium"
+                            style={{ color: theme.colors.primary }}
+                          >
+                            {member.relationship}
+                          </p>
+                        )}
+                      </div>
+
+                      {/* Bottom section - Date of birth */}
+                      <div className="flex-shrink-0">
+                        {member.dob && (
+                          <p
+                            className="text-xs mt-2"
+                            style={{ color: theme.colors.muted }}
+                          >
+                            {new Date(member.dob).toLocaleDateString("en-US", {
+                              year: "numeric",
+                              month: "short",
+                              day: "numeric",
+                            })}
+                          </p>
+                        )}
+                      </div>
+                    </ThemeCard>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {needsExpansion && (
+        <SeeMoreButton
+          expanded={expanded}
+          onToggle={() => setExpanded((v) => !v)}
+        />
+      )}
+    </ThemeSection>
   );
 };

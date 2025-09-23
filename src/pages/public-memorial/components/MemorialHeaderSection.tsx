@@ -1,3 +1,5 @@
+import { useTheme } from "../../../contexts/ThemeContext";
+
 interface MemorialHeaderSectionProps {
   memorialHeader?: string;
 }
@@ -5,10 +7,18 @@ interface MemorialHeaderSectionProps {
 export const MemorialHeaderSection = ({
   memorialHeader,
 }: MemorialHeaderSectionProps) => {
+  const { theme } = useTheme();
+
   if (!memorialHeader) return null;
 
   return (
-    <p className="text-gray-600 text-xs md:text-base font-medium mb-2">
+    <p
+      className="text-xs md:text-base font-medium mb-2"
+      style={{
+        color: theme.colors.muted,
+        fontFamily: theme.typography.bodyFont,
+      }}
+    >
       {memorialHeader}
     </p>
   );
