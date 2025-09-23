@@ -1,5 +1,5 @@
 import React from "react";
-import { useTheme } from "../../contexts/ThemeContext";
+import { useTheme } from "../../../contexts/ThemeContext";
 
 interface ThemeHeadingProps {
   children: React.ReactNode;
@@ -8,6 +8,8 @@ interface ThemeHeadingProps {
   style?: React.CSSProperties;
   variant?: "primary" | "secondary" | "muted";
 }
+
+type HeadingLevel = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 
 export const ThemeHeading: React.FC<ThemeHeadingProps> = ({
   children,
@@ -52,12 +54,15 @@ export const ThemeHeading: React.FC<ThemeHeadingProps> = ({
     return { ...baseStyles, ...style };
   };
 
-  const HeadingTag = `h${level}` as keyof JSX.IntrinsicElements;
+  const HeadingTag = `h${level}` as HeadingLevel;
 
-  return (
-    <HeadingTag className={className} style={getHeadingStyles()}>
-      {children}
-    </HeadingTag>
+  return React.createElement(
+    HeadingTag,
+    {
+      className,
+      style: getHeadingStyles(),
+    },
+    children
   );
 };
 

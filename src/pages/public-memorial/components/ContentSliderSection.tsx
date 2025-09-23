@@ -3,9 +3,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { ContentItem } from "@/lib/types";
 import { useTheme } from "../../../contexts/ThemeContext";
-import { ThemeSection } from "../../../components/shared/ThemeSection";
-import { ThemeCard } from "../../../components/shared/ThemeCard";
-import { ThemeHeading } from "../../../components/shared/ThemeHeading";
+import { ThemeSection } from "./ThemeSection";
+import { ThemeCard } from "./ThemeCard";
+import { ThemeHeading } from "./ThemeHeading";
 
 interface ContentSliderSectionProps {
   title?: string;

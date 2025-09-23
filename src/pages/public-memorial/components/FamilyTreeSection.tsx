@@ -2,9 +2,9 @@ import { useState, useRef, useEffect } from "react";
 import type { FamilyTreeMember } from "../../../lib/types";
 import { SeeMoreButton } from "./SeeMoreButton";
 import { useTheme } from "../../../contexts/ThemeContext";
-import { ThemeSection } from "../../../components/shared/ThemeSection";
-import { ThemeCard } from "../../../components/shared/ThemeCard";
-import { ThemeHeading } from "../../../components/shared/ThemeHeading";
+import { ThemeSection } from "./ThemeSection";
+import { ThemeCard } from "./ThemeCard";
+import { ThemeHeading } from "./ThemeHeading";
 
 interface FamilyTreeSectionProps {
   title?: string;
