@@ -27,6 +27,7 @@ import { FamilyTreeSection } from "./components/FamilyTreeSection";
 import { ContentSliderSection } from "./components/ContentSliderSection";
 import { TributesSection } from "./components/TributesSection";
 import { ThemeProvider } from "../../contexts/ThemeContext";
+import { ShareButton } from "./components/ShareButton"; // ✅ added import
 
 // Shared component that can be used with or without router
 export const MemorialContent = ({
@@ -170,6 +171,12 @@ export const MemorialContent = ({
                   dod2={memorial.dod2}
                 />
               </FadeInOnScroll>
+
+              {/* ✅ Share button under the name & dates */}
+              <div className="mt-4 flex justify-center">
+                <ShareButton />
+              </div>
+
               <FadeInOnScroll delay={0.6} skipAnimation={hasBeenVisited}>
                 <QuoteSection quote={memorial.quote} />
               </FadeInOnScroll>
@@ -210,7 +217,7 @@ export const MemorialContent = ({
         />
 
         {/* Footer */}
-        <footer className=" py-8 ">
+        <footer className="py-8">
           <div className="max-w-md mx-auto md:max-w-2xl lg:max-w-4xl px-4">
             <div className="text-center text-gray-600 text-sm">
               <p className="flex items-center justify-center gap-1">

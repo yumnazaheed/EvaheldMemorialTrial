@@ -1,4 +1,3 @@
-import { ShareButton } from "./ShareButton";
 import { useTheme } from "../../../contexts/ThemeContext";
 
 interface ProfileAndBackgroundSectionProps {
@@ -11,6 +10,7 @@ export const ProfileAndBackgroundSection = ({
   profilePhoto,
 }: ProfileAndBackgroundSectionProps) => {
   const { theme } = useTheme();
+
   // Only render if at least one of background or profile photo exists
   if (!backgroundPhoto && !profilePhoto) return null;
 
@@ -30,12 +30,7 @@ export const ProfileAndBackgroundSection = ({
               }
             : undefined
         }
-      >
-        {/* Share Button - positioned in top right */}
-        <div className="absolute top-4 right-4 z-10">
-          <ShareButton />
-        </div>
-      </div>
+      />
 
       {/* Profile Photo - positioned over background */}
       {profilePhoto && (
@@ -53,13 +48,6 @@ export const ProfileAndBackgroundSection = ({
               borderColor: theme.colors.cardBackground,
             }}
           />
-        </div>
-      )}
-
-      {/* Share Button for when there's no background photo */}
-      {!backgroundPhoto && profilePhoto && (
-        <div className="absolute top-4 right-4 z-10">
-          <ShareButton />
         </div>
       )}
     </div>
