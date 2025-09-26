@@ -59,6 +59,7 @@ export interface TimelineEvent {
   date: string;
   caption?: string;
   photo?: string;
+  comments?: { author: string; text: string }[];
 }
 
 export interface TimelineSection {

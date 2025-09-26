@@ -225,8 +225,9 @@ export const TimelineSection = ({ title, subheading, events }: TimelineSectionPr
                 {new Date(modalEvent.date).toLocaleDateString()}
               </p>
               <p className="text-xs text-gray-700 mb-2">
-                {descriptions[modalEvent.caption.toLowerCase().replace(/\s/g, "")] ||
-                  "This space can be used to describe the milestone."}
+                {modalEvent.caption? descriptions[modalEvent.caption.toLowerCase().replace(/\s/g, "")]
+                : "This space can be used to describe the milestone."}
+
               </p>
 
               {/* Comments Section */}

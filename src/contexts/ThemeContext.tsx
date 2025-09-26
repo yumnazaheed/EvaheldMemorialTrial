@@ -29,14 +29,18 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
     return {
       ...baseTheme,
       colors: {
-        background: "#ffffff",      // clean white background
-        text: "#333333",            // dark gray text
-        primary: "#1e90ff",         // blue accent
-        secondary: "#f5f5f5",       // light gray for cards/sections
-        highlight: "#ffb74d",       // subtle warm highlight
-        border: "#e0e0e0",          // light neutral border
-        hover: "#d6e6ff",           // light blue hover effect
+        background: "#ffffff",
+        text: "#333333",
+        primary: "#1e90ff",
+        secondary: "#f5f5f5",
+        highlight: "#ffb74d",
+        border: "#e0e0e0",
+        hover: "#d6e6ff",
+        accent: "#ff4081",           // example pink accent
+        muted: "#888888",            // muted text
+        cardBackground: "#f9f9f9",   // card backgrounds
       },
+
       typography: {
         ...baseTheme.typography,
         headingFont: "Arial, sans-serif",
