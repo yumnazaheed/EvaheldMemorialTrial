@@ -1,10 +1,9 @@
 import { useState, useRef, useEffect } from "react";
-import type { TimelineEvent } from "../../../lib/types";
-import { SeeMoreButton } from "./SeeMoreButton";
-import { useTheme } from "../../../contexts/ThemeContext";
 import { ThemeSection } from "./ThemeSection";
 import { ThemeCard } from "./ThemeCard";
 import { ThemeHeading } from "./ThemeHeading";
+import { useTheme } from "../../../contexts/ThemeContext";
+import type { TimelineEvent } from "../../../lib/types";
 
 interface TimelineSectionProps {
   title?: string;
@@ -12,227 +11,262 @@ interface TimelineSectionProps {
   events?: TimelineEvent[];
 }
 
-export const TimelineSection = ({
-  title,
-  subheading,
-  events,
-}: TimelineSectionProps) => {
+export const TimelineSection = ({ title, subheading, events }: TimelineSectionProps) => {
   const { theme } = useTheme();
-  if (!title && !subheading && !events) return null;
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [modalEvent, setModalEvent] = useState<TimelineEvent | null>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
-  const [expanded, setExpanded] = useState(false);
-  const [decadePositions, setDecadePositions] = useState<
-    Record<number, { start: number; end: number }>
-  >({});
-  const timelineRef = useRef<HTMLDivElement>(null);
-  const eventRefs = useRef<(HTMLDivElement | null)[]>([]);
+  if (!events || events.length === 0) return null;
 
-  // Helper function to extract year from date string
-  const getYearFromDate = (dateStr: string): number => {
-    const year =
-      new Date(dateStr).getFullYear() ||
-      parseInt(dateStr.match(/\b\d{4}\b/)?.[0] || "0");
-    return year;
+  // Hardcoded descriptions for demo
+  const descriptions: Record<string, string> = {
+    "event1": "This was a very special moment, full of joy and celebration.",
+    "event2": "An important milestone that marked the start of something new.",
+    "event3": "A memory cherished by everyone involved in this journey.",
+    "event4": "This milestone represents growth and learning for all participants."
   };
 
-  // Helper function to get decade from year
-  const getDecade = (year: number): number => {
-    return Math.floor(year / 10) * 10;
-  };
+  // Group events by year
+  const eventsByYear = events.reduce((acc, event) => {
+    const year = new Date(event.date).getFullYear();
+    if (!acc[year]) acc[year] = [];
+    acc[year].push(event);
+    return acc;
+  }, {} as Record<number, TimelineEvent[]>);
 
-  // Group events by decade
-  const eventsByDecade =
-    events?.reduce((acc, event) => {
-      const year = getYearFromDate(event.date);
-      const decade = getDecade(year);
-      if (!acc[decade]) {
-        acc[decade] = [];
-      }
-      acc[decade].push(event);
-      return acc;
-    }, {} as Record<number, TimelineEvent[]>) || {};
-
-  // Sort decades
-  const sortedDecades = Object.keys(eventsByDecade)
+  const sortedYears = Object.keys(eventsByYear)
     .map(Number)
     .sort((a, b) => a - b);
 
-  // Filter decades based on expanded state - only show first decade if not expanded
-  const displayedDecades = expanded ? sortedDecades : sortedDecades.slice(0, 1);
+  const allEvents = sortedYears.flatMap((year) => eventsByYear[year]);
 
-  // Check if we need the "see more" button (more than 1 decade)
-  const needsExpansion = sortedDecades.length > 1;
-
-  // Flatten events back with decade markers for displayed decades
-  const eventsWithDecades = displayedDecades.flatMap((decade) => {
-    const decadeEvents = eventsByDecade[decade];
-    return decadeEvents.map((event, idx) => ({
-      ...event,
-      decade,
-      isFirstInDecade: idx === 0,
-      isLastInDecade: idx === decadeEvents.length - 1,
-    }));
+  // Group years by decade
+  const eventsByDecade: Record<number, TimelineEvent[]> = {};
+  allEvents.forEach((event) => {
+    const year = new Date(event.date).getFullYear();
+    const decade = Math.floor(year / 10) * 10;
+    if (!eventsByDecade[decade]) eventsByDecade[decade] = [];
+    eventsByDecade[decade].push(event);
   });
 
+  const scrollToIndex = (index: number) => {
+    if (!scrollRef.current) return;
+    const item = scrollRef.current.children[index] as HTMLElement;
+    scrollRef.current.scrollTo({
+      left: item.offsetLeft - scrollRef.current.offsetWidth / 2 + item.offsetWidth / 2,
+      behavior: "smooth",
+    });
+    setCurrentIndex(index);
+  };
+
   useEffect(() => {
-    const calculatePositions = () => {
-      if (!timelineRef.current) return;
+    scrollToIndex(0); // center first milestone on load
+  }, []);
 
-      const timelineRect = timelineRef.current.getBoundingClientRect();
-      const positions: Record<number, { start: number; end: number }> = {};
+  const handleNext = () => {
+    if (currentIndex < allEvents.length - 1) scrollToIndex(currentIndex + 1);
+  };
+  const handlePrev = () => {
+    if (currentIndex > 0) scrollToIndex(currentIndex - 1);
+  };
 
-      sortedDecades.forEach((decade) => {
-        const firstEventIdx = eventsWithDecades.findIndex(
-          (event: (typeof eventsWithDecades)[0]) => event.decade === decade
-        );
-        const lastEventIdx =
-          eventsWithDecades
-            .map((event, idx) => ({ event, idx }))
-            .filter(({ event }) => event.decade === decade)
-            .pop()?.idx ?? firstEventIdx;
-
-        const firstEventRef = eventRefs.current[firstEventIdx];
-        const lastEventRef = eventRefs.current[lastEventIdx];
-
-        if (firstEventRef && lastEventRef) {
-          const firstRect = firstEventRef.getBoundingClientRect();
-          const lastRect = lastEventRef.getBoundingClientRect();
-
-          // Start position: top of first event's card
-          const startPos = firstRect.top - timelineRect.top - 8; // 8px above the card
-
-          // End position: middle of last event's horizontal line (exact center)
-          const endPos = lastRect.top - timelineRect.top + lastRect.height / 2;
-
-          positions[decade] = { start: startPos, end: endPos };
-        }
-      });
-
-      setDecadePositions(positions);
-    };
-
-    // Calculate positions after a short delay to ensure DOM is rendered
-    const timer = setTimeout(calculatePositions, 100);
-
-    // Recalculate on window resize
-    window.addEventListener("resize", calculatePositions);
-
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener("resize", calculatePositions);
-    };
-  }, [events, displayedDecades, eventsByDecade, eventsWithDecades]);
+  const handleImageClick = (event: TimelineEvent) => {
+    setModalEvent(event);
+    setModalOpen(true);
+  };
 
   return (
     <ThemeSection>
-      <div className="text-center">
-        {title && (
-          <ThemeHeading level={2} className="mb-2">
-            {title}
-          </ThemeHeading>
-        )}
+      <div className="text-center relative">
+        {title && <ThemeHeading level={2}>{title}</ThemeHeading>}
         {subheading && (
-          <p
-            className="text-xs md:text-sm mb-2"
-            style={{ color: theme.colors.muted }}
-          >
+          <p className="text-sm mb-4" style={{ color: theme.colors.muted }}>
             {subheading}
           </p>
         )}
-        <div className="mx-auto max-w-xl pt-2" ref={timelineRef}>
-          <div className="flex flex-row">
-            <div className="relative">
-              {/* Vertical line segments for each decade */}
-              {displayedDecades.map((decade) => {
-                const position = decadePositions[decade];
-                if (!position) return null;
 
-                // Get the first event of this decade to show its year
-                const firstEventInDecade = eventsByDecade[decade][0];
-                const firstYearInDecade = getYearFromDate(
-                  firstEventInDecade.date
-                );
+        {/* Image slider */}
+        <div className="relative w-full max-w-3xl mx-auto">
+          <div
+            className="overflow-x-hidden flex gap-4 pb-4"
+            ref={scrollRef}
+          >
+            {allEvents.map((event, idx) => (
+              <div
+                key={idx}
+                className="flex-shrink-0 w-full md:w-64 cursor-pointer relative transition-transform duration-300"
+              >
+                <ThemeCard>
+                  {event.photo && (
+                    <img
+                      src={event.photo}
+                      alt={event.caption}
+                      className="w-full h-40 object-cover mb-2 rounded"
+                    />
+                  )}
+                  <p className="text-xs text-gray-800">{event.caption}</p>
+                  <p className="text-xs text-gray-500">
+                    {new Date(event.date).toLocaleDateString()}
+                  </p>
 
-                return (
-                  <div key={decade}>
-                    {/* Decade label at the start */}
-                    <div
-                      className="absolute left-4 w-10 h-10 text-xs text-white font-medium rounded-full z-10 flex items-center justify-center transform -translate-x-1/2"
-                      style={{
-                        backgroundColor: theme.colors.primary,
-                        top: `${position.start - 20}px`, // Above the first card
-                      }}
+                  {/* Pop-up icon */}
+                  <button
+                    className="absolute top-2 right-2 w-8 h-8"
+                    onClick={() => handleImageClick(event)}
+                    title="View milestone"
+                  >
+
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      className="w-5 h-5"
                     >
-                      {firstYearInDecade}
-                    </div>
-                    {/* Vertical line segment for this decade */}
-                    <div
-                      className="absolute left-4 w-0.5 z-0"
-                      style={{
-                        backgroundColor: theme.colors.primary,
-                        top: `${position.start + 20}px`, // Start at horizontal line level
-                        height: `${position.end - (position.start + 28)}px`,
-                      }}
-                    ></div>
-                  </div>
-                );
-              })}
-              <div className="w-12"></div>
-            </div>
-            <div className="flex flex-col relative z-10 pt-10">
-              {eventsWithDecades.map((event, idx) => (
-                <div
-                  key={idx}
-                  className={`relative ${
-                    event.isLastInDecade ? "mb-12" : "mb-6"
-                  }`}
-                  ref={(el) => {
-                    eventRefs.current[idx] = el;
-                  }}
-                >
-                  {/* Horizontal connecting line */}
-                  <div
-                    className="absolute left-0 top-1/2 w-8 h-0.5 -translate-y-1/2 -translate-x-8 z-20"
-                    style={{ backgroundColor: theme.colors.primary }}
-                  ></div>
-                  <ThemeCard
-                    className="break-inside-avoid relative overflow-hidden"
-                    variant="compact"
-                  >
-                    {event.photo && (
-                      <img
-                        src={event.photo}
-                        alt={event.caption}
-                        className="w-full h-auto object-cover block mb-2"
-                        style={{
-                          maxWidth: "calc(100% + 2rem)",
-                          height: "auto",
-                        }}
+                      <circle cx="12" cy="12" r="10" fill="#888888" />
+
+                      <line
+                        x1="8"
+                        y1="16"
+                        x2="16"
+                        y2="8"
+                        stroke="white"
+                        strokeWidth="2"
+                        strokeLinecap="round"
                       />
-                    )}
-                    <p className="text-xs" style={{ color: theme.colors.text }}>
-                      {event.caption}
-                    </p>
-                  </ThemeCard>
-                  <div
-                    className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-11 z-20 text-xs"
-                    style={{ color: theme.colors.primary }}
-                  >
-                    {getYearFromDate(event.date)}
-                  </div>
+                      <polyline
+                        points="12,8 16,8 16,12"
+                        fill="none"
+                        stroke="white"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+
+
+
+                  </button>
+                </ThemeCard>
+              </div>
+            ))}
+          </div>
+
+          {/* Next/Prev buttons */}
+        
+          <button
+            onClick={handlePrev}
+            className="absolute left-0 top-1/2 transform -translate-y-1/2 bg-[#007bff] text-white rounded-full p-3 text-lg z-10 hover:bg-blue-700"
+          >
+            &#8592;
+          </button>
+
+          <button
+            onClick={handleNext}
+            className="absolute right-0 top-1/2 transform -translate-y-1/2 bg-[#007bff] text-white rounded-full p-3 text-lg z-10 hover:bg-blue-700"
+          >
+            &#8594;
+          </button>
+
+        </div>
+
+        {/* Horizontal timeline grouped by decade */}
+        <div className="mt-6 flex items-center justify-center gap-6 overflow-x-auto px-4">
+          {Object.keys(eventsByDecade)
+            .map(Number)
+            .sort((a, b) => a - b)
+            .map((decade) => (
+              <div key={decade} className="flex items-center gap-2">
+                {/* Decade circle */}
+                <div className="w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold overflow-hidden text-ellipsis whitespace-nowrap">
+                  {decade}s
                 </div>
-              ))}
-            </div>
-            <div className="relative">
-              <div className="w-12"></div>
+                {/* Milestone circles */}
+                <div className="flex gap-2">
+                  {eventsByDecade[decade].map((event, idx) => {
+                    const globalIdx = allEvents.indexOf(event);
+                    return (
+                      <button
+                        key={idx}
+                        onClick={() => scrollToIndex(globalIdx)}
+                        className={`w-3 h-3 rounded-full ${
+                          globalIdx === currentIndex ? "bg-blue-600" : "bg-gray-400"
+                        }`}
+                        title={event.caption}
+                      />
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+        </div>
+
+        {/* Modal */}
+        {modalOpen && modalEvent && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50 backdrop-blur-sm">
+            <div className="bg-white rounded-lg max-w-lg w-full p-4 relative flex flex-col">
+              {/* Prominent X button */}
+              <button
+                onClick={() => setModalOpen(false)}
+                className="absolute top-2 right-2 text-white bg-red-600 hover:bg-red-700 font-bold text-2xl w-12 h-12 flex items-center justify-center rounded-full shadow-lg"
+              >
+                &#10005;
+              </button>
+
+              {modalEvent.photo && (
+                <img
+                  src={modalEvent.photo}
+                  alt={modalEvent.caption}
+                  className="w-full h-64 object-cover rounded mb-4"
+                />
+              )}
+              <p className="text-sm font-semibold">{modalEvent.caption}</p>
+              <p className="text-xs text-gray-500 mb-2">
+                {new Date(modalEvent.date).toLocaleDateString()}
+              </p>
+              <p className="text-xs text-gray-700 mb-2">
+                {descriptions[modalEvent.caption.toLowerCase().replace(/\s/g, "")] ||
+                  "This space can be used to describe the milestone."}
+              </p>
+
+              {/* Comments Section */}
+              <div className="mt-2 flex flex-col gap-2 flex-1">
+                <div className="flex-1 overflow-y-auto max-h-32 border rounded p-2">
+                  {modalEvent.comments?.length ? (
+                    modalEvent.comments.map((c, i) => (
+                      <div key={i} className="text-xs mb-1">
+                        <span className="font-semibold">{c.author}:</span> {c.text}
+                      </div>
+                    ))
+                  ) : (
+                    <p className="text-xs text-gray-400">No comments yet.</p>
+                  )}
+                </div>
+                <div className="flex gap-2 mt-2">
+                  <input
+                    type="text"
+                    placeholder="Add a comment..."
+                    className="flex-1 border rounded px-2 py-1 text-xs"
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" && e.currentTarget.value.trim() !== "") {
+                        const newComment = {
+                          author: "You",
+                          text: e.currentTarget.value,
+                        };
+                        modalEvent.comments = modalEvent.comments || [];
+                        modalEvent.comments.push(newComment);
+                        e.currentTarget.value = "";
+                        setModalEvent({ ...modalEvent });
+                      }
+                    }}
+                  />
+                  <button className="bg-blue-600 text-white text-xs px-3 py-1 rounded">
+                    Post
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-        {needsExpansion && (
-          <SeeMoreButton
-            expanded={expanded}
-            onToggle={() => setExpanded((v) => !v)}
-          />
         )}
       </div>
     </ThemeSection>
